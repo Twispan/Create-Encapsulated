@@ -1,0 +1,35 @@
+{
+  "requirements": [
+    {
+      "variant": "properties",
+      "target": "archaludon"
+    }
+  ],
+  "interactions": [
+    {
+      "grouping": "create:sand_paper",
+      "cooldown": "6000",
+      "requirements": [
+        {
+          "variant": "owner_held_item",
+          "itemCondition": "create:sandpaper"
+        }
+      ],
+      "effects": [
+        {
+          "variant": "shrink_item",
+          "amount": 1
+        },
+        {
+          "variant": "drop_item",
+          "item": "minecraft:iron_nugget",
+          "amount": "1-2"
+        },
+        {
+          "variant": "play_sound",
+          "sound": "create:sanding_long"
+        }
+      ]
+    }
+  ]
+}
