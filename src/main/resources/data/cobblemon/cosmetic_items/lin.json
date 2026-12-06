@@ -1,0 +1,9 @@
+{
+  "pokemon": ["dipplin"],
+  "cosmeticItems": [
+    {
+      "consumedItem": "minecraft:torch",
+      "aspects": ["cosmetic_item-lin"]
+    }
+  ]
+}

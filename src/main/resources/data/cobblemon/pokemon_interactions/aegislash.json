@@ -22,7 +22,7 @@
         },
         {
           "variant": "drop_item",
-          "item": "create:brass_nugget",
+          "item": "create:gold_nugget",
           "amount": "1-2"
         },
         {
