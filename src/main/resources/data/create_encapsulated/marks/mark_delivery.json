@@ -1,9 +1,9 @@
 {
-	"name": "create_encapsulated.mark.mark_delivery",
-	"title": "create_encapsulated.mark.mark_delivery.title",
-	"titleColor": "D7B084",
-	"description": "create_encapsulated.mark.mark_delivery.desc",
-	"texture": "create_encapsulated:textures/gui/mark/mark_delivery.png",
-	"chance": 0.053,
-	"indexNumber": 323
+  "name": "create_encapsulated.mark.mark_delivery",
+  "title": "create_encapsulated.mark.mark_delivery.title",
+  "titleColor": "D7B084",
+  "description": "create_encapsulated.mark.mark_delivery.desc",
+  "texture": "create_encapsulated:textures/gui/mark/mark_delivery.png",
+  "chance": 0.053,
+  "indexNumber": 323
 }

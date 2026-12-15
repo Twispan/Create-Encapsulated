@@ -3,9 +3,7 @@
   "order": 2,
   "variations": [
     {
-      "aspects": [
-        "burner"
-      ],
+      "aspects": ["burner"],
       "poser": "cobblemon:slugma_burner",
       "model": "cobblemon:slugma_burner.geo",
       "texture": "cobblemon:textures/pokemon/0218_slugma/slugma_burner.png",
@@ -47,10 +45,7 @@
       ]
     },
     {
-      "aspects": [
-        "shiny",
-        "burner"
-      ],
+      "aspects": ["shiny", "burner"],
       "poser": "cobblemon:slugma_burner",
       "model": "cobblemon:slugma_burner.geo",
       "texture": "cobblemon:textures/pokemon/0218_slugma/slugma_burner_shiny.png",

@@ -1,9 +1,9 @@
 {
-	"name": "create_encapsulated.mark.mark_mechanic",
-	"title": "create_encapsulated.mark.mark_mechanic.title",
-	"titleColor": "E8B45B",
-	"description": "create_encapsulated.mark.mark_mechanic.desc",
-	"texture": "create_encapsulated:textures/gui/mark/mark_mechanic.png",
-	"chance": 0.055,
-	"indexNumber": 320
+  "name": "create_encapsulated.mark.mark_mechanic",
+  "title": "create_encapsulated.mark.mark_mechanic.title",
+  "titleColor": "E8B45B",
+  "description": "create_encapsulated.mark.mark_mechanic.desc",
+  "texture": "create_encapsulated:textures/gui/mark/mark_mechanic.png",
+  "chance": 0.055,
+  "indexNumber": 320
 }

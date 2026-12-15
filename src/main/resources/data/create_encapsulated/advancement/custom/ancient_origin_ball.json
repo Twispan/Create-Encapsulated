@@ -17,9 +17,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "cobblemon:ancient_origin_ball"
-            ]
+            "items": ["cobblemon:ancient_origin_ball"]
           }
         ],
         "recipe_id": ""

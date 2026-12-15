@@ -16,11 +16,11 @@
       "id": "minecraft:iron_ingot"
     },
     {
-      "chance": 0.50,
+      "chance": 0.5,
       "id": "minecraft:iron_ingot"
     },
     {
-      "chance": 0.50,
+      "chance": 0.5,
       "id": "minecraft:diamond"
     }
   ]

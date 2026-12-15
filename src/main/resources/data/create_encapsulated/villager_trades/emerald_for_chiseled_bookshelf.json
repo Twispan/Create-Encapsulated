@@ -1,8 +1,8 @@
 {
   "profession": "woodcarved:carpenter",
   "level": 3,
-  "buy_item": {"id": "minecraft:emerald", "count": 6},
-  "sell_item": {"id": "minecraft:chiseled_bookshelf", "count": 1},
+  "buy_item": { "id": "minecraft:emerald", "count": 6 },
+  "sell_item": { "id": "minecraft:chiseled_bookshelf", "count": 1 },
   "max_uses": 10,
   "xp": 10,
   "price_multiplier": 0.02

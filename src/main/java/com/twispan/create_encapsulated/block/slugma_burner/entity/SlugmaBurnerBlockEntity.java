@@ -506,13 +506,9 @@ public class SlugmaBurnerBlockEntity extends BlazeBurnerBlockEntity implements I
 
     private boolean isTraded(Pokemon pokemon) {
         String currentOwner = getOwnerName();
-        System.out.println(currentOwner);
         String OT = pokemon.getOriginalTrainerName();
-        System.out.println(OT);
         if (currentOwner == null || OT == null) return false;
-        boolean isSameTrainer = !OT.equals(currentOwner);
-        System.out.println(isSameTrainer);
-        return isSameTrainer;
+        return !OT.equals(currentOwner);
     }
 
     @Override

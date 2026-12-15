@@ -17,9 +17,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "create_encapsulated:origin_alloy"
-            ]
+            "items": ["create_encapsulated:origin_alloy"]
           }
         ],
         "recipe_id": ""

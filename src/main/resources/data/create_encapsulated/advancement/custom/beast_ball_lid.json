@@ -17,9 +17,7 @@
       "conditions": {
         "items": [
           {
-            "items": [
-              "create_encapsulated:beast_ball_lid"
-            ]
+            "items": ["create_encapsulated:beast_ball_lid"]
           }
         ],
         "recipe_id": ""

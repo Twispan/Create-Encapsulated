@@ -24,7 +24,7 @@
       "id": "minecraft:gold_ingot"
     },
     {
-      "chance": 0.50,
+      "chance": 0.5,
       "count": 2,
       "id": "cobblemon:apricorn_planks"
     }

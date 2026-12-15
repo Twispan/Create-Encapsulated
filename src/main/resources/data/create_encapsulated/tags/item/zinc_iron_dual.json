@@ -1,6 +1,3 @@
 {
-  "values": [
-    "minecraft:iron_nugget",
-    "create:zinc_nugget"
-  ]
+  "values": ["minecraft:iron_nugget", "create:zinc_nugget"]
 }

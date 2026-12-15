@@ -6,10 +6,7 @@
       "item": "create_encapsulated:origin_alloy_bricks"
     }
   },
-  "pattern": [
-    "###",
-    "###"
-  ],
+  "pattern": ["###", "###"],
   "result": {
     "count": 6,
     "id": "create_encapsulated:origin_alloy_brick_wall"

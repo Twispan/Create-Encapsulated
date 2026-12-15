@@ -1,10 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " # ",
-    " S ",
-    "ZOB"
-  ],
+  "pattern": [" # ", " S ", "ZOB"],
   "key": {
     "#": {
       "item": "create_encapsulated:dream_ball_lid"

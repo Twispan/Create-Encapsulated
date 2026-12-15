@@ -15,16 +15,12 @@
     "in_inv": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
-        "items": [
-          { "items": "create_encapsulated:slugma_burner" }
-        ]
+        "items": [{ "items": "create_encapsulated:slugma_burner" }]
       }
     },
     "stored": {
       "trigger": "create_encapsulated:store_slugma"
     }
   },
-  "requirements": [
-    [ "in_inv", "stored" ]
-  ]
+  "requirements": [["in_inv", "stored"]]
 }

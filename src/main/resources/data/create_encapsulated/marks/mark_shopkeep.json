@@ -1,9 +1,9 @@
 {
-	"name": "create_encapsulated.mark.mark_shopkeep",
-	"title": "create_encapsulated.mark.mark_shopkeep.title",
-	"titleColor": "3B86D1",
-	"description": "create_encapsulated.mark.mark_shopkeep.desc",
-	"texture": "create_encapsulated:textures/gui/mark/mark_shopkeep.png",
-	"chance": 0.057,
-	"indexNumber": 324
+  "name": "create_encapsulated.mark.mark_shopkeep",
+  "title": "create_encapsulated.mark.mark_shopkeep.title",
+  "titleColor": "3B86D1",
+  "description": "create_encapsulated.mark.mark_shopkeep.desc",
+  "texture": "create_encapsulated:textures/gui/mark/mark_shopkeep.png",
+  "chance": 0.057,
+  "indexNumber": 324
 }
