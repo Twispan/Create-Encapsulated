@@ -1,0 +1,17 @@
+{
+  "species": "cobblemon:dipplin",
+  "order": 12,
+  "variations": [
+    {
+      "aspects": ["cosmetic_item-lin"],
+      "poser": "cobblemon:dipplin_lin",
+      "model": "cobblemon:dipplin_lin.geo",
+      "texture": "cobblemon:textures/pokemon/cosmetic/dipplin_lin.png",
+      "layers": []
+    },
+    {
+      "aspects": ["shiny","cosmetic_item-lin"],
+      "texture": "cobblemon:textures/pokemon/cosmetic/dipplin_lin_shiny.png"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "requirements": [
+    {
+      "variant": "properties",
+      "target": "fidough"
+    }
+  ],
+  "interactions": [
+    {
+      "grouping": "minecraft:feather",
+      "cooldown": "240",
+      "requirements": [
+        {
+          "variant": "owner_held_item",
+          "itemCondition": "#c:feathers"
+        }
+      ],
+      "effects": [
+        {
+          "variant": "drop_item",
+          "item": "create:wheat_flour",
+          "amount": "1-2"
+        },
+        {
+          "variant": "play_sound",
+          "sound": "minecraft:entity.panda.sneeze"
+        }
+      ]
+    }
+  ]
+}

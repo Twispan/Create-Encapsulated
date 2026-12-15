@@ -1,0 +1,37 @@
+{
+  "portraitScale": 2.04,
+  "portraitTranslation": [-0.11, -0.63, 0],
+  "profileScale": 0.88,
+  "profileTranslation": [0.0, 0.39, 0],
+  "rootBone": "dipplin_lin",
+  "animations": {
+    "cry": "q.bedrock_stateful('dipplin_lin', 'cry')"
+  },
+  "poses": {
+    "battle-standing": {
+      "poseTypes": ["STAND"],
+      "isBattle": true,
+      "animations": [
+        "q.look('head', 1, 1, 20, -20, 45, -45)",
+        "q.bedrock('dipplin_lin', 'ground_idle')"
+      ],
+      "quirks": ["q.bedrock_quirk('dipplin_lin', 'blink')"]
+    },
+    "standing": {
+      "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+      "isBattle": false,
+      "animations": [
+        "q.look('head', 1, 1, 20, -20, 45, -45)",
+        "q.bedrock('dipplin_lin', 'ground_idle')"
+      ],
+      "quirks": ["q.bedrock_quirk('dipplin_lin', 'blink')"]
+    },
+    "walking": {
+      "poseTypes": ["WALK"],
+      "animations": [
+        "q.bedrock('dipplin_lin', 'ground_idle')"
+      ],
+      "quirks": ["q.bedrock_quirk('dipplin_lin', 'blink')"]
+    }
+  }
+}
