@@ -1,0 +1,17 @@
+{
+  "species": "cobblemon:voltorb",
+  "order": 4,
+  "variations": [
+    {
+      "aspects": ["podium"],
+      "poser": "cobblemon:voltorb_dynamo_podium",
+      "model": "cobblemon:voltorb.geo",
+      "texture": "cobblemon:textures/pokemon/0100_voltorb/voltorb.png",
+      "layers": []
+    },
+    {
+      "aspects": ["shiny", "podium"],
+      "texture": "cobblemon:textures/pokemon/0100_voltorb/voltorb_shiny.png"
+    }
+  ]
+}

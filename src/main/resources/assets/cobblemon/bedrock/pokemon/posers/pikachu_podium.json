@@ -1,0 +1,63 @@
+{
+  "head": "head",
+  "portraitScale": 1.3,
+  "portraitTranslation": [-0.7, 2.1, 0],
+  "profileScale": 0.45,
+  "profileTranslation": [-0.1, 1.0, 0],
+  "rootBone": "pikachu",
+  "animations": {
+    "cry": "q.bedrock_stateful('pikachu', 'cry')",
+    "cheeks_active": "q.bedrock('pikachu', 'cheeks_active')",
+    "dance": "q.bedrock('pikachu', 'dance3')",
+    "rave": "q.bedrock('pikachu', 'rave')"
+  },
+  "poses": {
+    "standing": {
+      "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+      "isBattle": false,
+      "animations": [
+        "q.bedrock('pikachu', 'ground_idle')",
+        "q.look('head')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('pikachu', 'blink')",
+        "q.bedrock_quirk('pikachu', 'look_quirk')"
+      ],
+      "transformedParts": [
+        {
+          "part": "pikachu",
+          "scale": [0.5, 0.5, 0.5]
+        }
+      ]
+    },
+    "battle-standing": {
+      "poseTypes": ["STAND"],
+      "isBattle": true,
+      "animations": [
+        "q.bedrock('pikachu', 'ground_idle')",
+        "q.bedrock('pikachu', 'determined')",
+        "q.bedrock('pikachu', 'cheeks_active')",
+        "q.look('head')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('pikachu', 'blink')"
+      ]
+    },
+    "active": {
+      "poseTypes": ["FLOAT", "HOVER", "FLY"],
+      "animations": [
+        "q.bedrock('pikachu', 'idle_generating')",
+        "q.look('head')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('pikachu', 'blink')"
+      ]
+    },
+    "sleep": {
+      "poseTypes": ["SLEEP"],
+      "animations": [
+        "q.bedrock('pikachu', 'sleep')"
+      ]
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "species": "cobblemon:pikachu",
+  "order": 4,
+  "variations": [
+    {
+      "aspects": ["podium"],
+      "poser": "cobblemon:pikachu_dynamo_podium",
+      "model": "cobblemon:pikachu_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu.png",
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_emissive.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": ["female", "podium"],
+      "model": "cobblemon:pikachu_female.geo"
+    },
+    {
+      "aspects": ["shiny", "podium"],
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_shiny.png",
+      "layers": [
+        {
+          "name": "emissive",
+          "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_emissive_shiny.png",
+          "emissive": true
+        }
+      ]
+    },
+    {
+      "aspects": ["cosmetic_item-pokedoll", "podium"],
+      "model": "cobblemon:pikachu_female_male.geo"
+    },
+    {
+      "aspects": ["female", "cosmetic_item-pokedoll", "podium"],
+      "model": "cobblemon:pikachu_male_female.geo"
+    },
+    {
+      "aspects": ["fluff", "podium"],
+      "model": "cobblemon:pikachu_fluff_male.geo"
+    },
+    {
+      "aspects": ["female", "fluff", "podium"],
+      "model": "cobblemon:pikachu_fluff_female.geo"
+    },
+    {
+      "aspects": ["taped", "podium"],
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_taped.png"
+    },
+    {
+      "aspects": ["shiny", "taped", "podium"],
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_taped_shiny.png"
+    },
+    {
+      "aspects": ["captain", "podium"],
+      "model": "cobblemon:pikachu_captain_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_captain.png"
+    },
+    {
+      "aspects": ["female", "captain", "podium"],
+      "model": "cobblemon:pikachu_captain_female.geo"
+    },
+    {
+      "aspects": ["detective", "podium"],
+      "model": "cobblemon:pikachu_detective_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_detective.png"
+    },
+    {
+      "aspects": ["female", "detective", "podium"],
+      "model": "cobblemon:pikachu_detective_female.geo"
+    },
+    {
+      "aspects": ["cap-original", "podium"],
+      "model": "cobblemon:pikachu_cap_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_original.png"
+    },
+    {
+      "aspects": ["female", "cap-original", "podium"],
+      "model": "cobblemon:pikachu_cap_female.geo"
+    },
+    {
+      "aspects": ["cap-hoenn", "podium"],
+      "model": "cobblemon:pikachu_cap_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_hoenn.png"
+    },
+    {
+      "aspects": ["female", "cap-hoenn", "podium"],
+      "model": "cobblemon:pikachu_cap_female.geo"
+    },
+    {
+      "aspects": ["cap-sinnoh", "podium"],
+      "model": "cobblemon:pikachu_cap_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_sinnoh.png"
+    },
+    {
+      "aspects": ["female", "cap-sinnoh", "podium"],
+      "model": "cobblemon:pikachu_cap_female.geo"
+    },
+    {
+      "aspects": ["cap-unova", "podium"],
+      "model": "cobblemon:pikachu_cap_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_unova.png"
+    },
+    {
+      "aspects": ["female", "cap-unova", "podium"],
+      "model": "cobblemon:pikachu_cap_female.geo"
+    },
+    {
+      "aspects": ["cap-kalos", "podium"],
+      "model": "cobblemon:pikachu_cap_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_kalos.png"
+    },
+    {
+      "aspects": ["female", "cap-kalos", "podium"],
+      "model": "cobblemon:pikachu_cap_female.geo"
+    },
+    {
+      "aspects": ["cap-alola", "podium"],
+      "model": "cobblemon:pikachu_cap_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_alola.png"
+    },
+    {
+      "aspects": ["female", "cap-alola", "podium"],
+      "model": "cobblemon:pikachu_cap_female.geo"
+    },
+    {
+      "aspects": ["cap-partner", "podium"],
+      "model": "cobblemon:pikachu_cap_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_partner.png"
+    },
+    {
+      "aspects": ["female", "cap-partner", "podium"],
+      "model": "cobblemon:pikachu_cap_female.geo"
+    },
+    {
+      "aspects": ["cap-world", "podium"],
+      "model": "cobblemon:pikachu_cap_male.geo",
+      "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu_cap_world.png"
+    },
+    {
+      "aspects": ["female", "cap-world", "podium"],
+      "model": "cobblemon:pikachu_cap_female.geo"
+    }
+  ]
+}
