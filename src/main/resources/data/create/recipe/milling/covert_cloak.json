@@ -1,0 +1,23 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:covert_cloak"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:blue_wool"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:blue_wool"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:phantom_membrane"
+    }
+  ]
+}

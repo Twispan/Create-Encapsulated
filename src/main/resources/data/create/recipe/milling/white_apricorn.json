@@ -10,6 +10,10 @@
     {
       "count": 2,
       "id": "minecraft:white_dye"
+    },
+    {
+      "chance": 0.25,
+      "id": "cobblemon:white_apricorn_seed"
     }
   ]
 }

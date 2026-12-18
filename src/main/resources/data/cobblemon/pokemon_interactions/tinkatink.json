@@ -12,7 +12,7 @@
       "requirements": [
         {
           "variant": "owner_held_item",
-          "itemCondition": "create:sandpaper"
+          "itemCondition": "create:sand_paper"
         }
       ],
       "effects": [

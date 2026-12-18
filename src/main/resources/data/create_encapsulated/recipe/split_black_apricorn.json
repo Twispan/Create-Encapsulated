@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "# #"
+  ],
+  "key": {
+    "#": {
+      "item": "cobblemon:black_apricorn"
+    }
+  },
+  "result": {
+    "id": "create_encapsulated:split_black_apricorn",
+    "count": 3
+  }
+}

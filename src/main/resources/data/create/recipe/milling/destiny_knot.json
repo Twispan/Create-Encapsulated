@@ -1,0 +1,23 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:destiny_knot"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 1,
+      "item": "minecraft:red_wool"
+    },
+    {
+      "count": 2,
+      "item": "minecraft:string"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:red_wool"
+    }
+  ]
+}

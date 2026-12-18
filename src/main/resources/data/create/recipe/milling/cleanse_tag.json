@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:cleanse_tag"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:paper"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:bone_meal"
+    }
+  ]
+}

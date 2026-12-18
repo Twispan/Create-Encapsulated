@@ -1,0 +1,23 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:choice_scarf"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 2,
+      "item": "minecraft:blue_wool"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:diamond"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:diamond"
+    }
+  ]
+}

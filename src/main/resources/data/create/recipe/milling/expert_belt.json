@@ -1,0 +1,19 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:expert_belt"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:dried_kelp"
+    },
+    {
+      "chance": 0.25,
+      "item": "minecraft:dried_kelp"
+    }
+  ]
+}

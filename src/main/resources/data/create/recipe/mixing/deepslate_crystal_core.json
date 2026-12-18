@@ -1,0 +1,64 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "superheated",
+  "ingredients": [
+    {
+      "item": "cobblemon:fire_gem"
+    },
+    {
+      "item": "cobblemon:fire_gem"
+    },
+    {
+      "item": "cobblemon:fire_gem"
+    },
+    {
+      "item": "cobblemon:fire_gem"
+    },
+    {
+      "item": "cobblemon:fire_gem"
+    },
+    {
+      "item": "cobblemon:water_gem"
+    },
+    {
+      "item": "cobblemon:water_gem"
+    },
+    {
+      "item": "cobblemon:water_gem"
+    },
+    {
+      "item": "cobblemon:water_gem"
+    },
+    {
+      "item": "cobblemon:water_gem"
+    },
+    {
+      "item": "cobblemon:grass_gem"
+    },
+    {
+      "item": "cobblemon:grass_gem"
+    },
+    {
+      "item": "cobblemon:grass_gem"
+    },
+    {
+      "item": "cobblemon:grass_gem"
+    },
+    {
+      "item": "cobblemon:grass_gem"
+    },
+    {
+      "item": "minecraft:cobbled_deepslate"
+    },
+    {
+      "type": "neoforge:single",
+      "amount": 1000,
+      "fluid": "minecraft:lava"
+    }
+  ],
+  "results": [
+    {
+      "id": "cobblemon:deepslate_crystal_core"
+    }
+  ]
+}
