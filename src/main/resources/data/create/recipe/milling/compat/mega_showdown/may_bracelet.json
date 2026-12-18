@@ -16,12 +16,12 @@
       "id": "minecraft:iron_ingot"
     },
     {
-      "chance": 0.50,
+      "chance": 0.5,
       "count": 1,
       "id": "minecraft:iron_ingot"
     },
     {
-      "chance": 0.40,
+      "chance": 0.4,
       "count": 1,
       "id": "minecraft:nautilus_shell"
     }

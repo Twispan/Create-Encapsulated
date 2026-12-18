@@ -1,9 +1,9 @@
 {
-	"name": "create_encapsulated.mark.mark_piping",
-	"title": "create_encapsulated.mark.mark_piping.title",
-	"titleColor": "E47B55",
-	"description": "create_encapsulated.mark.mark_piping.desc",
-	"texture": "create_encapsulated:textures/gui/mark/mark_piping.png",
-	"chance": 0.054,
-	"indexNumber": 326
+  "name": "create_encapsulated.mark.mark_piping",
+  "title": "create_encapsulated.mark.mark_piping.title",
+  "titleColor": "E47B55",
+  "description": "create_encapsulated.mark.mark_piping.desc",
+  "texture": "create_encapsulated:textures/gui/mark/mark_piping.png",
+  "chance": 0.054,
+  "indexNumber": 326
 }

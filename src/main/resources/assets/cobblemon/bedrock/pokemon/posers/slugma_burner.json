@@ -12,24 +12,16 @@
         "q.bedrock('slugma_burner', 'ground_idle')",
         "q.look('head')"
       ],
-      "quirks": [
-        "q.bedrock_quirk('slugma_burner', 'blink')"
-      ]
+      "quirks": ["q.bedrock_quirk('slugma_burner', 'blink')"]
     },
     "active": {
       "poseTypes": ["FLOAT"],
-      "animations": [
-        "q.bedrock('slugma_burner', 'active')",
-        "q.look('head')"
-      ],
+      "animations": ["q.bedrock('slugma_burner', 'active')", "q.look('head')"],
       "quirks": ["q.bedrock_quirk('slugma_burner', 'blink')"]
     },
     "sleep": {
       "poseTypes": ["SLEEP"],
-      "animations": [
-        "q.bedrock('slugma_burner', 'sleep')",
-        "q.look('head')"
-      ]
+      "animations": ["q.bedrock('slugma_burner', 'sleep')", "q.look('head')"]
     }
   }
 }

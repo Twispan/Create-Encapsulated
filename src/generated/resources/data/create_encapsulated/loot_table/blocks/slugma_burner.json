@@ -21,9 +21,7 @@
           "functions": [
             {
               "function": "minecraft:copy_components",
-              "include": [
-                "create_encapsulated:pokemon"
-              ],
+              "include": ["create_encapsulated:pokemon"],
               "source": "block_entity"
             }
           ],
@@ -46,9 +44,7 @@
           "functions": [
             {
               "function": "minecraft:copy_components",
-              "include": [
-                "create_encapsulated:pokemon"
-              ],
+              "include": ["create_encapsulated:pokemon"],
               "source": "block_entity"
             }
           ],
@@ -71,9 +67,7 @@
           "functions": [
             {
               "function": "minecraft:copy_components",
-              "include": [
-                "create_encapsulated:pokemon"
-              ],
+              "include": ["create_encapsulated:pokemon"],
               "source": "block_entity"
             }
           ],
@@ -96,9 +90,7 @@
           "functions": [
             {
               "function": "minecraft:copy_components",
-              "include": [
-                "create_encapsulated:pokemon"
-              ],
+              "include": ["create_encapsulated:pokemon"],
               "source": "block_entity"
             }
           ],
@@ -121,9 +113,7 @@
           "functions": [
             {
               "function": "minecraft:copy_components",
-              "include": [
-                "create_encapsulated:pokemon"
-              ],
+              "include": ["create_encapsulated:pokemon"],
               "source": "block_entity"
             }
           ],

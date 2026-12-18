@@ -6,8 +6,10 @@ import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 import com.twispan.create_encapsulated.block.dynamo_podium.entity.DynamoPodiumBlockEntity;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
+import net.createmod.catnip.lang.Lang;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -24,12 +26,15 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 public class DynamoPodiumBlock extends KineticBlock implements IBE<DynamoPodiumBlockEntity> {
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<DynamoPodiumState> STATE =
+            EnumProperty.create("podium_state", DynamoPodiumState.class);
 
     public DynamoPodiumBlock(Properties properties) {
         super(properties);
@@ -95,5 +100,24 @@ public class DynamoPodiumBlock extends KineticBlock implements IBE<DynamoPodiumB
          ItemStack remainder = stack.copy();
          remainder.shrink(1);
          return InteractionResultHolder.success(remainder);
+    }
+
+    public static DynamoPodiumState getStateOf(BlockState state) {
+        return state.hasProperty(DynamoPodiumBlock.STATE) ?
+                state.getValue(DynamoPodiumBlock.STATE) :
+                DynamoPodiumState.EMPTY;
+    }
+
+    public enum DynamoPodiumState implements StringRepresentable {
+        EMPTY, IDLE, CHARGED, SUPER_CHARGED;
+
+        public static DynamoPodiumState byIndex(int index) { return values()[index]; }
+
+        public boolean stateIsAtLeast(DynamoPodiumState state) {
+            return this.ordinal() >= state.ordinal();
+        }
+
+        @Override
+        public String getSerializedName() { return Lang.asId(name()); }
     }
 }

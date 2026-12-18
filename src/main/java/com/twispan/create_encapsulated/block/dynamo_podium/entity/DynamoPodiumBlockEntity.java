@@ -253,6 +253,10 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity {
         return true;
     }
 
+    public DynamoPodiumBlock.DynamoPodiumState getStateFromBlock() {
+        return DynamoPodiumBlock.getStateOf(getBlockState());
+    }
+
     @Override
     public float getGeneratedSpeed() {
         return boostTicks > 0 ? (reversed ? -GENERATED_RPM : GENERATED_RPM) : 0;

@@ -1,5 +1,3 @@
 {
-  "textures": [
-    "create_encapsulated:slugma_shiny_flame"
-  ]
+  "textures": ["create_encapsulated:slugma_shiny_flame"]
 }

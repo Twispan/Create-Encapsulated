@@ -1,10 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " # ",
-    "SOQ",
-    " Y "
-  ],
+  "pattern": [" # ", "SOQ", " Y "],
   "key": {
     "#": {
       "item": "minecraft:iron_nugget"

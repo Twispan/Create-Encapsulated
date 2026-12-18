@@ -20,7 +20,7 @@
       "id": "minecraft:chain"
     },
     {
-      "chance": 0.50,
+      "chance": 0.5,
       "count": 1,
       "id": "cobblemon:sky_tumblestone"
     }

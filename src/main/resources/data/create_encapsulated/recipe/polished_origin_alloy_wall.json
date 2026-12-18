@@ -6,10 +6,7 @@
       "item": "create_encapsulated:polished_origin_alloy"
     }
   },
-  "pattern": [
-    "###",
-    "###"
-  ],
+  "pattern": ["###", "###"],
   "result": {
     "count": 6,
     "id": "create_encapsulated:polished_origin_alloy_wall"

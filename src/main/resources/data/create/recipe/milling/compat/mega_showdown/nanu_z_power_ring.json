@@ -20,7 +20,7 @@
       "id": "minecraft:gold_ingot"
     },
     {
-      "chance": 0.50,
+      "chance": 0.5,
       "count": 1,
       "id": "minecraft:iron_ingot"
     }

@@ -1,8 +1,8 @@
 {
   "profession": "woodcarved:carpenter",
   "level": 2,
-  "buy_item": {"tag": "t", "count": 1},
-  "sell_item": {"id": "minecraft:emerald", "count": 1},
+  "buy_item": { "tag": "t", "count": 1 },
+  "sell_item": { "id": "minecraft:emerald", "count": 1 },
   "max_uses": 10,
   "xp": 3,
   "price_multiplier": 0.05
