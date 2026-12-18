@@ -4,7 +4,7 @@
   "variations": [
     {
       "aspects": ["hisuian", "podium"],
-      "poser": "cobblemon:voltorb_dynamo_podium",
+      "poser": "cobblemon:voltorb_podium",
       "model": "cobblemon:voltorb_hisuian.geo",
       "texture": "cobblemon:textures/pokemon/0100_voltorb/voltorb_hisuian.png",
       "layers": []

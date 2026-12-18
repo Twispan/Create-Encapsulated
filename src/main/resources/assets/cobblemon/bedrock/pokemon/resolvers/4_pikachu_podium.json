@@ -4,7 +4,7 @@
   "variations": [
     {
       "aspects": ["podium"],
-      "poser": "cobblemon:pikachu_dynamo_podium",
+      "poser": "cobblemon:pikachu_podium",
       "model": "cobblemon:pikachu_male.geo",
       "texture": "cobblemon:textures/pokemon/0025_pikachu/pikachu.png",
       "layers": [
