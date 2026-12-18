@@ -10,7 +10,7 @@
       "layers": []
     },
     {
-      "aspects": ["shiny","cosmetic_item-lin"],
+      "aspects": ["shiny", "cosmetic_item-lin"],
       "texture": "cobblemon:textures/pokemon/cosmetic/dipplin_lin_shiny.png"
     }
   ]

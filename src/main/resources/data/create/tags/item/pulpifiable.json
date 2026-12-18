@@ -1,6 +1,4 @@
 {
   "replace": false,
-  "values": [
-    "#cobblemon:apricorn_sprouts"
-  ]
+  "values": ["#cobblemon:apricorn_sprouts"]
 }

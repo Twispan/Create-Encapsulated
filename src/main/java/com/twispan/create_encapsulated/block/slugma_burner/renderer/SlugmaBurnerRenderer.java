@@ -106,6 +106,13 @@ public class SlugmaBurnerRenderer extends SafeBlockEntityRenderer<SlugmaBurnerBl
         boolean blockAbove = animation > 0.125f;
         String pose = !awake ? "sleep" : kindled ? "active" : "standing";
 
+        if (!awake) {
+            Direction facing = blockState.getOptionalValue(BlazeBurnerBlock.FACING).orElse(Direction.SOUTH);
+            float facingDeg = (AngleHelper.horizontalAngle(facing) + 180) % 360;
+            bodyAngleDeg = facingDeg;
+            headAngleRad = AngleHelper.rad(facingDeg);
+        }
+
         Set<String> aspects = new HashSet<>(pokemon.getAspects());
         aspects.add(superHeated ? "super_heated" : "burner");
         boolean shiny = aspects.contains("shiny");

@@ -28,9 +28,7 @@
     },
     "walking": {
       "poseTypes": ["WALK"],
-      "animations": [
-        "q.bedrock('dipplin_lin', 'ground_idle')"
-      ],
+      "animations": ["q.bedrock('dipplin_lin', 'ground_idle')"],
       "quirks": ["q.bedrock_quirk('dipplin_lin', 'blink')"]
     }
   }
