@@ -2,6 +2,7 @@ package com.twispan.create_encapsulated;
 
 import com.cobblemon.mod.common.CobblemonItems;
 import com.twispan.create_encapsulated.client.ModClientSetup;
+import com.twispan.create_encapsulated.client.dynamo_podium.DynamoPodiumPartials;
 import com.twispan.create_encapsulated.client.slugma_burner.SlugmaPartialModels;
 import com.twispan.create_encapsulated.client.slugma_burner.SlugmaSpriteShifts;
 import com.twispan.create_encapsulated.fluid.MedicinalBrewFluidType;
@@ -101,6 +102,7 @@ public class CreateEncapsulated {
             modEventBus.addListener(ModClientSetup::onRegisterClientExtensions);
             SlugmaPartialModels.init();
             SlugmaSpriteShifts.init();
+            DynamoPodiumPartials.init();
         }
     }
 

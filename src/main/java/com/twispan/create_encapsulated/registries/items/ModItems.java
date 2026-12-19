@@ -1,6 +1,7 @@
 package com.twispan.create_encapsulated.registries.items;
 
 import com.twispan.create_encapsulated.CreateEncapsulated;
+import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
 import com.twispan.create_encapsulated.block.slugma_burner.SlugmaBurnerBlock;
 import com.twispan.create_encapsulated.block.slugma_burner.item.SlugmaBurnerBlockItem;
 import com.twispan.create_encapsulated.registries.blocks.ModBlocks;
@@ -17,6 +18,8 @@ public class ModItems {
 
     public static final DeferredItem<BlockItem> SLUGMA_BURNER = ITEMS.register("slugma_burner",
             () -> new SlugmaBurnerBlockItem((SlugmaBurnerBlock) ModBlocks.SLUGMA_BURNER.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> DYNAMO_PODIUM = ITEMS.register("dynamo_podium",
+            () -> new BlockItem(ModBlocks.DYNAMO_PODIUM.get(), new Item.Properties()));
 
     public static final DeferredItem<Item> MODLOGO = ITEMS.register("create_encapsulated_logo",
             () -> new Item(new Item.Properties()));

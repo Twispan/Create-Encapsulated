@@ -15,19 +15,10 @@
     "standing": {
       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
       "isBattle": false,
-      "animations": [
-        "q.bedrock('pikachu', 'ground_idle')",
-        "q.look('head')"
-      ],
+      "animations": ["q.bedrock('pikachu', 'ground_idle')", "q.look('head')"],
       "quirks": [
         "q.bedrock_quirk('pikachu', 'blink')",
         "q.bedrock_quirk('pikachu', 'look_quirk')"
-      ],
-      "transformedParts": [
-        {
-          "part": "pikachu",
-          "scale": [0.5, 0.5, 0.5]
-        }
       ]
     },
     "battle-standing": {
@@ -39,9 +30,7 @@
         "q.bedrock('pikachu', 'cheeks_active')",
         "q.look('head')"
       ],
-      "quirks": [
-        "q.bedrock_quirk('pikachu', 'blink')"
-      ]
+      "quirks": ["q.bedrock_quirk('pikachu', 'blink')"]
     },
     "active": {
       "poseTypes": ["FLOAT", "HOVER", "FLY"],
@@ -49,15 +38,11 @@
         "q.bedrock('pikachu', 'idle_generating')",
         "q.look('head')"
       ],
-      "quirks": [
-        "q.bedrock_quirk('pikachu', 'blink')"
-      ]
+      "quirks": ["q.bedrock_quirk('pikachu', 'blink')"]
     },
     "sleep": {
       "poseTypes": ["SLEEP"],
-      "animations": [
-        "q.bedrock('pikachu', 'sleep')"
-      ]
+      "animations": ["q.bedrock('pikachu', 'sleep')"]
     }
   }
 }

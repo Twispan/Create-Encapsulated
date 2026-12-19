@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,podium_state=empty": {
+      "model": "create_encapsulated:block/dynamo_podium/block"
+    },
+    "facing=east,podium_state=empty": {
+      "model": "create_encapsulated:block/dynamo_podium/block",
+      "y": 90
+    },
+    "facing=south,podium_state=empty": {
+      "model": "create_encapsulated:block/dynamo_podium/block",
+      "y": 180
+    },
+    "facing=west,podium_state=empty": {
+      "model": "create_encapsulated:block/dynamo_podium/block",
+      "y": 270
+    },
+    "facing=north,podium_state=idle": {
+      "model": "create_encapsulated:block/dynamo_podium/block"
+    },
+    "facing=east,podium_state=idle": {
+      "model": "create_encapsulated:block/dynamo_podium/block",
+      "y": 90
+    },
+    "facing=south,podium_state=idle": {
+      "model": "create_encapsulated:block/dynamo_podium/block",
+      "y": 180
+    },
+    "facing=west,podium_state=idle": {
+      "model": "create_encapsulated:block/dynamo_podium/block",
+      "y": 270
+    },
+    "facing=north,podium_state=charged": {
+      "model": "create_encapsulated:block/dynamo_podium/block_active"
+    },
+    "facing=east,podium_state=charged": {
+      "model": "create_encapsulated:block/dynamo_podium/block_active",
+      "y": 90
+    },
+    "facing=south,podium_state=charged": {
+      "model": "create_encapsulated:block/dynamo_podium/block_active",
+      "y": 180
+    },
+    "facing=west,podium_state=charged": {
+      "model": "create_encapsulated:block/dynamo_podium/block_active",
+      "y": 270
+    },
+    "facing=north,podium_state=super_charged": {
+      "model": "create_encapsulated:block/dynamo_podium/block_active"
+    },
+    "facing=east,podium_state=super_charged": {
+      "model": "create_encapsulated:block/dynamo_podium/block_active",
+      "y": 90
+    },
+    "facing=south,podium_state=super_charged": {
+      "model": "create_encapsulated:block/dynamo_podium/block_active",
+      "y": 180
+    },
+    "facing=west,podium_state=super_charged": {
+      "model": "create_encapsulated:block/dynamo_podium/block_active",
+      "y": 270
+    }
+  }
+}

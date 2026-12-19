@@ -233,7 +233,7 @@ public class SlugmaInteractionHandler {
                 return Unit.INSTANCE;
             });
             e.after(SendOutPokemonHandler.SEND_OUT_DURATION, () -> {
-                finishStore(player, level, pos, pokemon, e, placed[0]);
+                finishStore(player, level, pokemon, e, placed[0]);
                 return Unit.INSTANCE;
             });
             return Unit.INSTANCE;
@@ -259,7 +259,7 @@ public class SlugmaInteractionHandler {
         return true;
     }
 
-    private static void finishStore(ServerPlayer player, ServerLevel level, BlockPos pos,
+    private static void finishStore(ServerPlayer player, ServerLevel level,
                                     Pokemon pokemon, PokemonEntity entity, boolean placed) {
         if (!entity.isRemoved()) pokemon.recall();
         if (!placed) return;

@@ -77,6 +77,7 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creativetab.create_encapsulated.createencapsulated_machines_tab"))
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(ModItems.SLUGMA_BURNER);
+                        output.accept(ModItems.DYNAMO_PODIUM);
                     }).build()
     );
 

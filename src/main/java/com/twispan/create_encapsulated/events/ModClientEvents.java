@@ -1,13 +1,17 @@
 package com.twispan.create_encapsulated.events;
 
+import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.twispan.create_encapsulated.CreateEncapsulated;
+import com.twispan.create_encapsulated.block.dynamo_podium.renderer.DynamoPodiumRenderer;
 import com.twispan.create_encapsulated.block.slugma_burner.renderer.SlugmaBurnerRenderer;
+import com.twispan.create_encapsulated.client.dynamo_podium.DynamoPodiumPartials;
 import com.twispan.create_encapsulated.components.StoredPokemon;
 import com.twispan.create_encapsulated.registries.ModComponents;
 import com.twispan.create_encapsulated.registries.ModParticles;
 import com.twispan.create_encapsulated.registries.ModPonders;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
 import com.twispan.create_encapsulated.registries.items.ModItems;
+import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.renderer.item.ItemProperties;
@@ -26,6 +30,8 @@ public class ModClientEvents {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.SLUGMA_BURNER.get(),
                 SlugmaBurnerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.DYNAMO_PODIUM.get(),
+                DynamoPodiumRenderer::new);
     }
 
     @SubscribeEvent
@@ -50,6 +56,10 @@ public class ModClientEvents {
                             if (stored == null) return 0.0F;
                             return stored.pokemon().getBoolean("Shiny") ? 1.0F : 0.0F;
                         }));
+                SimpleBlockEntityVisualizer.builder(ModBlockEntities.DYNAMO_PODIUM.get())
+                        .factory(SingleAxisRotatingVisual.of(DynamoPodiumPartials.PODIUM_SHAFT))
+                        .skipVanillaRender(be -> false)
+                        .apply();
 
         // Ponder
         event.enqueueWork(() -> PonderIndex.addPlugin(new ModPonders()));

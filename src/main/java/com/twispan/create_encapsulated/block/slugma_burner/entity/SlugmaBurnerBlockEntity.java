@@ -516,8 +516,6 @@ public class SlugmaBurnerBlockEntity extends BlazeBurnerBlockEntity implements I
         Pokemon p = getPokemon();
         if (p == null) return ItemStack.EMPTY;
         PokeBall caughtBall = p.getCaughtBall();
-
-        // IDE warns that caughtBall is always true, but I prefer having some security for a potential NullPointerException
         return caughtBall.stack(1);
     }
 }
