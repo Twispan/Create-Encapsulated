@@ -21,7 +21,7 @@
     },
     "super_charged": {
       "poseTypes": ["STAND"],
-      "isBattle": true,
+      "isBattle": false,
       "animations": ["q.bedrock('voltorb_hisuian', 'idle_generating')"],
       "quirks": ["q.bedrock_quirk('voltorb_hisuian', 'blink')"]
     },
