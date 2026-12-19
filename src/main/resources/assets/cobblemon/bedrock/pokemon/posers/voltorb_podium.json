@@ -1,38 +1,38 @@
 {
-  "rootBone": "voltorb",
+  "rootBone": "voltorb_podium",
   "portraitScale": 1.5,
   "portraitTranslation": [0, -0.35, 0],
   "profileScale": 0.8,
   "profileTranslation": [0, 0.4, 0],
   "animations": {
-    "cry": "q.bedrock_stateful('voltorb', 'cry')"
+    "cry": "q.bedrock_stateful('voltorb_podium', 'cry')"
   },
   "poses": {
     "standing": {
       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
       "isBattle": false,
-      "animations": ["q.bedrock('voltorb', 'ground_idle')"],
-      "quirks": ["q.bedrock_quirk('voltorb', 'blink')"]
+      "animations": ["q.bedrock('voltorb_podium', 'ground_idle')"],
+      "quirks": ["q.bedrock_quirk('voltorb_podium', 'blink')"]
     },
     "walking": {
       "poseTypes": ["WALK", "SWIM", "FLY"],
-      "animations": ["q.bedrock('voltorb', 'ground_walk')"],
-      "quirks": ["q.bedrock_quirk('voltorb', 'blink')"]
+      "animations": ["q.bedrock('voltorb_podium', 'ground_walk')"],
+      "quirks": ["q.bedrock_quirk('voltorb_podium', 'blink')"]
     },
     "super_charged": {
       "poseTypes": ["STAND"],
       "isBattle": false,
-      "animations": ["q.bedrock('voltorb', 'idle_generating')"],
-      "quirks": ["q.bedrock_quirk('voltorb', 'blink')"]
+      "animations": ["q.bedrock('voltorb_podium', 'idle_generating')"],
+      "quirks": ["q.bedrock_quirk('voltorb_podium', 'blink')"]
     },
     "active": {
       "poseTypes": ["FLOAT", "HOVER"],
-      "animations": ["q.bedrock('voltorb', 'idle_generating')"],
-      "quirks": ["q.bedrock_quirk('voltorb', 'blink')"]
+      "animations": ["q.bedrock('voltorb_podium', 'idle_generating')"],
+      "quirks": ["q.bedrock_quirk('voltorb_podium', 'blink')"]
     },
     "sleep": {
       "poseTypes": ["SLEEP"],
-      "animations": ["q.bedrock('voltorb', 'ground_idle')"],
+      "animations": ["q.bedrock('voltorb_podium', 'ground_idle')"],
       "transformedParts": [
         {
           "part": "eyelid_left",

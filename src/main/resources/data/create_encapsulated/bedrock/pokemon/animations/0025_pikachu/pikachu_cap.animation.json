@@ -1,6 +1,6 @@
 {
   "animations": {
-    "animation.pikachu_cap.alolan_cry": {
+    "animation.pikachu_podium_cap.alolan_cry": {
       "animation_length": 4,
       "bones": {
         "arm_left": {
@@ -502,7 +502,7 @@
         }
       }
     },
-    "animation.pikachu_cap.blink": {
+    "animation.pikachu_podium_cap.blink": {
       "animation_length": 0.1667,
       "bones": {
         "eye_left": {
@@ -547,7 +547,7 @@
         }
       }
     },
-    "animation.pikachu_cap.cry": {
+    "animation.pikachu_podium_cap.cry": {
       "animation_length": 4,
       "bones": {
         "arm_left": {
@@ -1049,7 +1049,7 @@
         }
       }
     },
-    "animation.pikachu_cap.dance3": {
+    "animation.pikachu_podium_cap.dance3": {
       "animation_length": 2,
       "bones": {
         "arm_left": {
@@ -1475,7 +1475,7 @@
       },
       "loop": true
     },
-    "animation.pikachu_cap.hold_item": {
+    "animation.pikachu_podium_cap.hold_item": {
       "bones": {
         "arm_right": {
           "rotation": [-10, -15, 0]
@@ -1483,7 +1483,7 @@
       },
       "loop": true
     },
-    "animation.pikachu_cap.look_quirk": {
+    "animation.pikachu_podium_cap.look_quirk": {
       "animation_length": 4,
       "bones": {
         "arm_left": {
@@ -2040,7 +2040,7 @@
         }
       }
     },
-    "animation.pikachu_cap.sleep": {
+    "animation.pikachu_podium_cap.sleep": {
       "bones": {
         "arm_left": {
           "rotation": [
@@ -2164,7 +2164,7 @@
       },
       "loop": true
     },
-    "animation.pikachu_cap.idle_generating2": {
+    "animation.pikachu_podium_cap.idle_generating2": {
       "loop": true,
       "animation_length": 1.9583,
       "bones": {
@@ -2582,7 +2582,7 @@
             "1.8333": [0, -1, 0]
           }
         },
-        "pikachu": {
+        "pikachu_podium": {
           "position": {
             "0.0": {
               "post": [0, 0, -5],

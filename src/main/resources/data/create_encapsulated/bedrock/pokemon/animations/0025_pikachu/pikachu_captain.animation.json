@@ -1,6 +1,6 @@
 {
   "animations": {
-    "animation.pikachu_captain.alolan_cry": {
+    "animation.pikachu_podium_captain.alolan_cry": {
       "animation_length": 4,
       "bones": {
         "arm_left": {
@@ -502,7 +502,7 @@
         }
       }
     },
-    "animation.pikachu_captain.cheeks_active": {
+    "animation.pikachu_podium_captain.cheeks_active": {
       "bones": {
         "cheek_active_left": {
           "scale": [1.045, 1.035, 1.035]
@@ -513,7 +513,7 @@
       },
       "loop": true
     },
-    "animation.pikachu_captain.cry": {
+    "animation.pikachu_podium_captain.cry": {
       "animation_length": 4,
       "bones": {
         "ear_left": {
@@ -883,7 +883,7 @@
         }
       }
     },
-    "animation.pikachu_captain.dance3": {
+    "animation.pikachu_podium_captain.dance3": {
       "animation_length": 2,
       "bones": {
         "arm_left": {
@@ -1228,7 +1228,7 @@
       },
       "loop": true
     },
-    "animation.pikachu_captain.hold_item": {
+    "animation.pikachu_podium_captain.hold_item": {
       "bones": {
         "arm_right": {
           "rotation": [-10, -15, 0]
@@ -1236,7 +1236,7 @@
       },
       "loop": true
     },
-    "animation.pikachu_captain.ground_idle": {
+    "animation.pikachu_podium_captain.ground_idle": {
       "animation_length": 2,
       "bones": {
         "arm_left": {
@@ -1358,7 +1358,7 @@
       },
       "loop": true
     },
-    "animation.pikachu_captain.look_quirk": {
+    "animation.pikachu_podium_captain.look_quirk": {
       "animation_length": 4,
       "bones": {
         "arm_left": {
@@ -1915,7 +1915,7 @@
         }
       }
     },
-    "animation.pikachu_captain.ground_idle_base": {
+    "animation.pikachu_podium_captain.ground_idle_base": {
       "loop": true,
       "bones": {
         "arm_left": {
@@ -1966,7 +1966,7 @@
         }
       }
     },
-    "animation.pikachu_captain.sleep": {
+    "animation.pikachu_podium_captain.sleep": {
       "loop": true,
       "bones": {
         "arm_left": {
@@ -2086,7 +2086,7 @@
         }
       }
     },
-    "animation.pikachu_captain.ground_idle_hat": {
+    "animation.pikachu_podium_captain.ground_idle_hat": {
       "loop": true,
       "bones": {
         "arm_left": {
@@ -2139,11 +2139,11 @@
         }
       }
     },
-    "animation.pikachu_captain.idle_generating2": {
+    "animation.pikachu_podium_captain.idle_generating2": {
       "loop": true,
       "animation_length": 1.9583,
       "bones": {
-        "pikachu": {
+        "pikachu_podium": {
           "position": {
             "0.0": {
               "post": [0, 0, -5],

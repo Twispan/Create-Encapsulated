@@ -1,6 +1,6 @@
 {
   "animations": {
-    "animation.voltorb_hisuian.blink": {
+    "animation.voltorb_podium_hisuian.blink": {
       "animation_length": 0.1667,
       "bones": {
         "eyebrow_left": {
@@ -36,7 +36,7 @@
         }
       }
     },
-    "animation.voltorb_hisuian.cry": {
+    "animation.voltorb_podium_hisuian.cry": {
       "animation_length": 1.33333,
       "sound_effects": {
         "0.0417": {
@@ -44,7 +44,7 @@
         }
       }
     },
-    "animation.voltorb_hisuian.ground_idle": {
+    "animation.voltorb_podium_hisuian.ground_idle": {
       "bones": {
         "body": {
           "position": [
@@ -61,7 +61,7 @@
       },
       "loop": true
     },
-    "animation.voltorb_hisuian.idle_generating": {
+    "animation.voltorb_podium_hisuian.idle_generating": {
       "loop": true,
       "bones": {
         "body": {
@@ -86,7 +86,7 @@
         }
       }
     },
-    "animation.voltorb_hisuian.ground_walk": {
+    "animation.voltorb_podium_hisuian.ground_walk": {
       "bones": {
         "body": {
           "position": [

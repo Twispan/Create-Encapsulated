@@ -1,6 +1,6 @@
 {
   "animations": {
-    "animation.voltorb.blink": {
+    "animation.voltorb_podium.blink": {
       "animation_length": 0.1667,
       "bones": {
         "eyelid_left": {
@@ -19,7 +19,7 @@
         }
       }
     },
-    "animation.voltorb.cry": {
+    "animation.voltorb_podium.cry": {
       "animation_length": 0.08333,
       "sound_effects": {
         "0.0417": {
@@ -27,7 +27,7 @@
         }
       }
     },
-    "animation.voltorb.ground_idle": {
+    "animation.voltorb_podium.ground_idle": {
       "bones": {
         "body": {
           "position": [
@@ -44,7 +44,7 @@
       },
       "loop": true
     },
-    "animation.voltorb.ground_walk": {
+    "animation.voltorb_podium.ground_walk": {
       "bones": {
         "body": {
           "position": [
@@ -57,7 +57,7 @@
       },
       "loop": true
     },
-    "animation.voltorb.idle_generating": {
+    "animation.voltorb_podium.idle_generating": {
       "loop": true,
       "bones": {
         "body": {

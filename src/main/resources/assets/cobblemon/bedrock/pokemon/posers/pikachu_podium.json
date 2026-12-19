@@ -6,26 +6,26 @@
   "profileTranslation": [-0.1, 1.0, 0],
   "rootBone": "pikachu",
   "animations": {
-    "cry": "q.bedrock_stateful('pikachu', 'cry')",
-    "cheeks_active": "q.bedrock('pikachu', 'cheeks_active')",
-    "dance": "q.bedrock('pikachu', 'dance3')",
-    "rave": "q.bedrock('pikachu', 'rave')"
+    "cry": "q.bedrock_stateful('pikachu_podium', 'cry')",
+    "cheeks_active": "q.bedrock('pikachu_podium', 'cheeks_active')",
+    "dance": "q.bedrock('pikachu_podium', 'dance3')",
+    "rave": "q.bedrock('pikachu_podium', 'rave')"
   },
   "poses": {
     "standing": {
       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
       "isBattle": false,
       "animations": [
-        "q.bedrock('pikachu', 'ground_idle')",
+        "q.bedrock('pikachu_podium', 'ground_idle')",
         "q.look('head')"
       ],
       "quirks": [
-        "q.bedrock_quirk('pikachu', 'blink')",
-        "q.bedrock_quirk('pikachu', 'look_quirk')"
+        "q.bedrock_quirk('pikachu_podium', 'blink')",
+        "q.bedrock_quirk('pikachu_podium', 'look_quirk')"
       ],
       "transformedParts": [
         {
-          "part": "pikachu",
+          "part": "pikachu_podium",
           "scale": [0.5, 0.5, 0.5]
         }
       ]
@@ -34,23 +34,23 @@
       "poseTypes": ["STAND"],
       "isBattle": false,
       "animations": [
-        "q.bedrock('pikachu', 'dance3')"
+        "q.bedrock('pikachu_podium', 'dance3')"
       ]
     },
     "active": {
       "poseTypes": ["FLOAT", "HOVER", "FLY"],
       "animations": [
-        "q.bedrock('pikachu', 'idle_generating')",
+        "q.bedrock('pikachu_podium', 'idle_generating')",
         "q.look('head')"
       ],
       "quirks": [
-        "q.bedrock_quirk('pikachu', 'blink')"
+        "q.bedrock_quirk('pikachu_podium', 'blink')"
       ]
     },
     "sleep": {
       "poseTypes": ["SLEEP"],
       "animations": [
-        "q.bedrock('pikachu', 'sleep')"
+        "q.bedrock('pikachu_podium', 'sleep')"
       ]
     }
   }
