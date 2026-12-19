@@ -30,17 +30,11 @@
         }
       ]
     },
-    "battle-standing": {
+    "super_charged": {
       "poseTypes": ["STAND"],
       "isBattle": true,
       "animations": [
-        "q.bedrock('pikachu', 'ground_idle')",
-        "q.bedrock('pikachu', 'determined')",
-        "q.bedrock('pikachu', 'cheeks_active')",
-        "q.look('head')"
-      ],
-      "quirks": [
-        "q.bedrock_quirk('pikachu', 'blink')"
+        "q.bedrock('pikachu', 'dance3')"
       ]
     },
     "active": {

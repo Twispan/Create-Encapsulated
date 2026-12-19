@@ -27,7 +27,7 @@
         "q.bedrock_quirk('voltorb', 'blink')"
       ]
     },
-    "battle-standing": {
+    "super_charged": {
       "poseTypes": ["STAND"],
       "isBattle": true,
       "animations": [
