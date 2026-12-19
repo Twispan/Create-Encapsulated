@@ -3,6 +3,9 @@ package com.twispan.create_encapsulated.util;
 import com.cobblemon.mod.common.api.cooking.Flavour;
 import com.cobblemon.mod.common.api.berry.Berry;
 import com.cobblemon.mod.common.pokemon.Nature;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 
 import java.util.Map;
 
@@ -55,5 +58,28 @@ public class BerryHelper {
     public static boolean dislikesBerry(Berry berry, Nature nature) {
         Preference pref = PREFERENCES.get(nature.getName().getPath());
         return pref != null && getPotency(berry, pref.disliked()) > 0;
+    }
+
+    public static MutableComponent flavourComponent(Flavour flavour) {
+        ChatFormatting color = switch(flavour) {
+            case SPICY -> ChatFormatting.RED;
+            case DRY -> ChatFormatting.AQUA;
+            case SWEET -> ChatFormatting.LIGHT_PURPLE;
+            case BITTER -> ChatFormatting.GREEN;
+            case SOUR -> ChatFormatting.YELLOW;
+            default -> ChatFormatting.GRAY;
+        };
+        return Component.translatable("flavour.create_encapsulated." + flavour.name().toLowerCase())
+                .withStyle(color);
+    }
+
+    public static Flavour getLikedFlavour(Nature nature) {
+        Preference pref = PREFERENCES.get(nature.getName().getPath());
+        return pref == null ? null : pref.liked();
+    }
+
+    public static Flavour getDislikedFlavour(Nature nature) {
+        Preference pref = PREFERENCES.get(nature.getName().getPath());
+        return pref == null ? null : pref.disliked();
     }
 }

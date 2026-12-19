@@ -11,46 +11,28 @@
     "standing": {
       "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
       "isBattle": false,
-      "animations": [
-        "q.bedrock('voltorb', 'ground_idle')"
-      ],
-      "quirks": [
-        "q.bedrock_quirk('voltorb', 'blink')"
-      ]
+      "animations": ["q.bedrock('voltorb', 'ground_idle')"],
+      "quirks": ["q.bedrock_quirk('voltorb', 'blink')"]
     },
     "walking": {
       "poseTypes": ["WALK", "SWIM", "FLY"],
-      "animations": [
-        "q.bedrock('voltorb', 'ground_walk')"
-      ],
-      "quirks": [
-        "q.bedrock_quirk('voltorb', 'blink')"
-      ]
+      "animations": ["q.bedrock('voltorb', 'ground_walk')"],
+      "quirks": ["q.bedrock_quirk('voltorb', 'blink')"]
     },
     "super_charged": {
       "poseTypes": ["STAND"],
       "isBattle": true,
-      "animations": [
-        "q.bedrock('voltorb', 'idle_generating')"
-      ],
-      "quirks": [
-        "q.bedrock_quirk('voltorb', 'blink')"
-      ]
+      "animations": ["q.bedrock('voltorb', 'idle_generating')"],
+      "quirks": ["q.bedrock_quirk('voltorb', 'blink')"]
     },
     "active": {
       "poseTypes": ["FLOAT", "HOVER"],
-      "animations": [
-        "q.bedrock('voltorb', 'idle_generating')"
-      ],
-      "quirks": [
-        "q.bedrock_quirk('voltorb', 'blink')"
-      ]
+      "animations": ["q.bedrock('voltorb', 'idle_generating')"],
+      "quirks": ["q.bedrock_quirk('voltorb', 'blink')"]
     },
     "sleep": {
       "poseTypes": ["SLEEP"],
-      "animations": [
-        "q.bedrock('voltorb', 'ground_idle')"
-      ],
+      "animations": ["q.bedrock('voltorb', 'ground_idle')"],
       "transformedParts": [
         {
           "part": "eyelid_left",

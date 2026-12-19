@@ -85,6 +85,13 @@
   "block.create_encapsulated.chiseled_origin_alloy": "Chiseled Origin Alloy",
 
   "block.create_encapsulated.slugma_burner": "Slugma Burner",
+  "block.create_encapsulated.dynamo_podium": "Dynamo Podium",
+
+  "flavour.create_encapsulated.spicy": "Spicy",
+  "flavour.create_encapsulated.dry": "Dry",
+  "flavour.create_encapsulated.sweet": "Sweet",
+  "flavour.create_encapsulated.bitter": "Bitter",
+  "flavour.create_encapsulated.sour": "Sour",
 
   "creativetab.create_encapsulated.createencapsulated_pokeball_components_tab": "Encapsulated: Poké Ball Components",
   "creativetab.create_encapsulated.createencapsulated_machines_tab": "Encapsulated: Appliances",
