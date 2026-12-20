@@ -1,5 +1,6 @@
-// 1.21.1	2026-11-13T19:00:35.365876292	Loot Tables
+// 1.21.1	2026-12-20T18:49:36.036334488	Loot Tables
 9394312def7436d1069ebbd49f1bbeb27b7de466 data/create_encapsulated/loot_table/blocks/chiseled_origin_alloy.json
+c9983f28676b9af1113a9aacd6d2c03df06d9231 data/create_encapsulated/loot_table/blocks/dynamo_podium.json
 abbdcd9994c6f29696c9872586ef2ec8db315b7b data/create_encapsulated/loot_table/blocks/origin_alloy_block.json
 9157db5133ec723cd678cdc6f519aed7aa816f62 data/create_encapsulated/loot_table/blocks/origin_alloy_brick_slab.json
 b3ad89665eb2cd810467816f2d6ae9f25cb81e10 data/create_encapsulated/loot_table/blocks/origin_alloy_brick_stairs.json

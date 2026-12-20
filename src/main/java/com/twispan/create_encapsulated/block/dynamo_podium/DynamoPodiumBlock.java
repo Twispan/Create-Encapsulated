@@ -6,7 +6,9 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.block.IBE;
 import com.twispan.create_encapsulated.block.dynamo_podium.entity.DynamoPodiumBlockEntity;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
+import com.twispan.create_encapsulated.registries.blocks.ModBlocks;
 import net.createmod.catnip.lang.Lang;
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.StringRepresentable;
@@ -18,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -27,6 +30,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -160,5 +170,23 @@ public class DynamoPodiumBlock extends KineticBlock implements IBE<DynamoPodiumB
             podium.returnToOwner();
         }
         super.onRemove(state, level, pos, newState, pIsMoving);
+    }
+
+    public static LootTable.@NotNull Builder buildLootTable() {
+        LootItemCondition.Builder survivesExplosion = ExplosionCondition.survivesExplosion();
+        DynamoPodiumBlock block = (DynamoPodiumBlock) ModBlocks.DYNAMO_PODIUM.get();
+        LootTable.Builder builder = LootTable.lootTable();
+        LootPool.Builder poolBuilder = LootPool.lootPool();
+
+        for (DynamoPodiumState state : DynamoPodiumState.values()) {
+            poolBuilder.add(LootItem.lootTableItem(block)
+                    .when(survivesExplosion)
+                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                            .setProperties(StatePropertiesPredicate.Builder.properties()
+                                    .hasProperty(STATE, state))));
+        }
+
+        builder.withPool(poolBuilder.setRolls(ConstantValue.exactly(1)));
+        return builder;
     }
 }

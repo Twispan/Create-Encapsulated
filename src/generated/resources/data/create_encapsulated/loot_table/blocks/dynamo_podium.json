@@ -1,0 +1,76 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            },
+            {
+              "block": "create_encapsulated:dynamo_podium",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "podium_state": "empty"
+              }
+            }
+          ],
+          "name": "create_encapsulated:dynamo_podium"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            },
+            {
+              "block": "create_encapsulated:dynamo_podium",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "podium_state": "idle"
+              }
+            }
+          ],
+          "name": "create_encapsulated:dynamo_podium"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            },
+            {
+              "block": "create_encapsulated:dynamo_podium",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "podium_state": "charged"
+              }
+            }
+          ],
+          "name": "create_encapsulated:dynamo_podium"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "condition": "minecraft:survives_explosion"
+            },
+            {
+              "block": "create_encapsulated:dynamo_podium",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "podium_state": "super_charged"
+              }
+            }
+          ],
+          "name": "create_encapsulated:dynamo_podium"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "create_encapsulated:blocks/dynamo_podium"
+}

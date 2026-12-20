@@ -1,5 +1,6 @@
 package com.twispan.create_encapsulated.datagen;
 
+import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
 import com.twispan.create_encapsulated.block.slugma_burner.SlugmaBurnerBlock;
 import com.twispan.create_encapsulated.registries.blocks.ModBlocks;
 import net.minecraft.core.HolderLookup;
@@ -37,6 +38,7 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.CHISELED_ORIGIN_ALLOY.get());
 
         add(ModBlocks.SLUGMA_BURNER.get(), SlugmaBurnerBlock.buildLootTable());
+        add(ModBlocks.DYNAMO_PODIUM.get(), DynamoPodiumBlock.buildLootTable());
     }
 
     @Override

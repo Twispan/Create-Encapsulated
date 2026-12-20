@@ -258,7 +258,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
 
         Vec3 pos = Vec3.atBottomCenterOf(worldPosition).add(0, 0.8, 0);
         new SpawnSnowstormParticlePacket(
-                ResourceLocation.fromNamespaceAndPath("cobblemon", "thunderbolt_actorbolts"), pos
+                ResourceLocation.fromNamespaceAndPath("create_encapsulated", "podium_bolts"), pos
         ).sendToPlayersAround(pos.x, pos.y, pos.z, 64.0, level.dimension(), p -> false);
     }
 
