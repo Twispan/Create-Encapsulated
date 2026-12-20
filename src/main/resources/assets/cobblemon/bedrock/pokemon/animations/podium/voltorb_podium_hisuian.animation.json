@@ -47,11 +47,7 @@
     "animation.voltorb_podium_hisuian.ground_idle": {
       "bones": {
         "body": {
-          "position": [
-            "math.sin(q.anim_time*90*3)*0.2",
-            0.25,
-            "math.sin(q.anim_time*90*3+90)*0.5"
-          ],
+          "position": ["math.sin(q.anim_time*90*3)*0.2", 0.25, "math.sin(q.anim_time*90*3+90)*0.5"],
           "rotation": [
             "5-math.clamp(math.sin(q.anim_time*90*3+90)*8,-6,8)",
             "math.sin(q.anim_time*90*45)*1*math.sin(q.anim_time*90*20)*1",
@@ -60,6 +56,36 @@
         }
       },
       "loop": true
+    },
+    "animation.voltorb_podium_hisuian.sleep": {
+      "loop": true,
+      "animation_length": 2.6666,
+      "bones": {
+        "body": {
+          "rotation": [
+            "5-math.clamp(math.sin((q.anim_time*0.5)*90*3+90)*8,-6,8)",
+            "math.sin((q.anim_time*0.5)*90*45)*1*math.sin((q.anim_time*0.5)*90*20)*1",
+            "math.sin((q.anim_time*0.5)*90*3)*2"
+          ],
+          "position": [
+            "math.sin((q.anim_time*0.5)*90*3)*0.2",
+            0.25,
+            "math.sin((q.anim_time*0.5)*90*3+90)*0.5"
+          ]
+        },
+        "eyebrow_left": {
+          "position": [0, -1.25, 0]
+        },
+        "eyebrow_right": {
+          "position": [0, -1.25, 0]
+        },
+        "eyelid_right": {
+          "position": [0, 0, -0.1]
+        },
+        "eyelid_left": {
+          "position": [0, 0, -0.1]
+        }
+      }
     },
     "animation.voltorb_podium_hisuian.idle_generating": {
       "loop": true,
@@ -70,11 +96,7 @@
             "math.sin(q.anim_time*90*45)*1*math.sin(q.anim_time*90*20)*1",
             "math.sin(q.anim_time*90*3)*2"
           ],
-          "position": [
-            "math.sin(q.anim_time*90*3)*0.2",
-            0.25,
-            "math.sin(q.anim_time*90*3+90)*0.5"
-          ]
+          "position": ["math.sin(q.anim_time*90*3)*0.2", 0.25, "math.sin(q.anim_time*90*3+90)*0.5"]
         },
         "eyebrow_left": {
           "rotation": [-2.462, -0.434, -9.9906],
@@ -89,11 +111,7 @@
     "animation.voltorb_podium_hisuian.ground_walk": {
       "bones": {
         "body": {
-          "position": [
-            0,
-            "math.clamp((math.sin(q.anim_time*90*4*2.5-90)*1+1)*5,0,0.7)+math.clamp((math.sin(q.anim_time*90*4*2.5-90)*1+1)*0.5,0,2)",
-            0
-          ],
+          "position": [0, "math.clamp((math.sin(q.anim_time*90*4*2.5-90)*1+1)*5,0,0.7)+math.clamp((math.sin(q.anim_time*90*4*2.5-90)*1+1)*0.5,0,2)", 0],
           "rotation": ["q.anim_time*90*2.5", 0, 0]
         }
       },
