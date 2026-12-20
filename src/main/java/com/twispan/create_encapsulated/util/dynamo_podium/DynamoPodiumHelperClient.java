@@ -8,14 +8,12 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.twispan.create_encapsulated.block.dynamo_podium.entity.DynamoPodiumBlockEntity;
 import com.twispan.create_encapsulated.util.BlockPokemonState;
 import kotlin.Unit;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
 import java.util.Set;
@@ -23,8 +21,7 @@ import java.util.Set;
 public class DynamoPodiumHelperClient {
     public static void drawPokemon(Level level, Species species, Set<String> aspects, String pose,
                                    PoseStack ms, PosableState state, MultiBufferSource bufferSource,
-                                   float headYaw, float bodyYaw, float xOffset, float yOffset,
-                                   float zOffset, float partialTicks, int packedLight) {
+                                   float bodyYaw, float partialTicks, int packedLight) {
         ResourceLocation id = species.getResourceIdentifier();
 
         state.setCurrentAspects(aspects);
@@ -32,7 +29,7 @@ public class DynamoPodiumHelperClient {
         float animationTicks = level.getGameTime() + partialTicks;
 
         if (state instanceof BlockPokemonState blockPokemonState) {
-            blockPokemonState.advance(animationTicks);
+            blockPokemonState.advanceScaled(level);
             animationTicks = blockPokemonState.totalPartialTicks;
         } else {
             state.updatePartialTicks(partialTicks);
@@ -58,18 +55,13 @@ public class DynamoPodiumHelperClient {
             state.setPose(poseDef.getPoseName());
         }
 
-        float headTurnMin = -DynamoPodiumBlockEntity.MAX_HEAD_TURN;
-        float headTurnMax = DynamoPodiumBlockEntity.MAX_HEAD_TURN;
-
-        float relativeHeadYaw = Mth.clamp(Mth.wrapDegrees(bodyYaw - headYaw), headTurnMin, headTurnMax);
-
         model.applyAnimations(null, state, 0F, 0F,
-                animationTicks, relativeHeadYaw, 0F);
+                animationTicks, 0F, 0F);
 
         RenderSystem.applyModelViewMatrix();
 
         ms.pushPose();
-        applyPokeTransForm(ms, bodyYaw, xOffset, yOffset, zOffset);
+        applyPokeTransForm(ms, bodyYaw);
 
         VertexConsumer consumer = bufferSource.getBuffer(RenderType.entityCutout(texture));
 
@@ -83,11 +75,10 @@ public class DynamoPodiumHelperClient {
         model.setDefault();
     }
 
-    private static void applyPokeTransForm(PoseStack ms, float bodyYaw, float xOffset, float yOffset, float zOffset) {
+    private static void applyPokeTransForm(PoseStack ms, float bodyYaw) {
         ms.scale(1.5f, 1.5f, 1.5f);
         ms.scale(0.5f, 0.5f, 0.5f);
         ms.mulPose(Axis.XP.rotationDegrees(180.0f));
         ms.mulPose(Axis.YP.rotationDegrees(180.0f - bodyYaw));
-        ms.translate(xOffset, yOffset, zOffset);
     }
 }

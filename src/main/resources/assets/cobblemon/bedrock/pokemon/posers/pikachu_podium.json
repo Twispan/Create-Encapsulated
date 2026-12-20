@@ -22,20 +22,12 @@
       "quirks": [
         "q.bedrock_quirk('pikachu_podium', 'blink')",
         "q.bedrock_quirk('pikachu_podium', 'look_quirk')"
-      ],
-      "transformedParts": [
-        {
-          "part": "pikachu_podium",
-          "scale": [0.5, 0.5, 0.5]
-        }
       ]
     },
     "super_charged": {
       "poseTypes": ["STAND"],
       "isBattle": false,
-      "animations": [
-        "q.bedrock('pikachu_podium', 'dance3')"
-      ]
+      "animations": ["q.bedrock('pikachu_podium', 'dance3')"]
     },
     "active": {
       "poseTypes": ["FLOAT", "HOVER", "FLY"],
@@ -43,15 +35,11 @@
         "q.bedrock('pikachu_podium', 'idle_generating')",
         "q.look('head')"
       ],
-      "quirks": [
-        "q.bedrock_quirk('pikachu_podium', 'blink')"
-      ]
+      "quirks": ["q.bedrock_quirk('pikachu_podium', 'blink')"]
     },
     "sleep": {
       "poseTypes": ["SLEEP"],
-      "animations": [
-        "q.bedrock('pikachu_podium', 'sleep')"
-      ]
+      "animations": ["q.bedrock('pikachu_podium', 'sleep')"]
     }
   }
 }

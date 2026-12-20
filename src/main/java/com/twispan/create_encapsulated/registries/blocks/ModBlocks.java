@@ -26,6 +26,7 @@ public class ModBlocks {
                     BlockBehaviour.Properties.of()
                             .sound(SoundType.METAL)
                             .destroyTime(3.0F)
+                            .lightLevel(DynamoPodiumBlock::getLight)
             ));
 
     // ==================================

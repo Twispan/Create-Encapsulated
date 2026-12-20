@@ -40,7 +40,7 @@ public class SlugmaBurnerHelperClient {
         float animationTicks = level.getGameTime() + partialTicks;
 
         if (state instanceof BlockPokemonState blockPokemonState) {
-            blockPokemonState.advance(animationTicks);
+            blockPokemonState.advanceScaled(level);
             animationTicks = blockPokemonState.totalPartialTicks;
         } else {
             state.updatePartialTicks(partialTicks);

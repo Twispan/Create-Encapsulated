@@ -1,7 +1,7 @@
 {
   "parent": "create_encapsulated:block/dynamo_podium/block",
   "textures": {
-    "0": "create_encapsulated:block/dynamo_podium",
+    "0": "create_encapsulated:block/dynamo_podium_lit",
     "particle": "create_encapsulated:block/dynamo_podium"
   }
 }

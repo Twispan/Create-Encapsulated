@@ -19,8 +19,6 @@ import com.twispan.create_encapsulated.util.BlockPokemonState;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.math.AngleHelper;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -29,9 +27,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -40,6 +41,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -59,6 +61,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
     private String ownerName;
 
     private int boostTicks;
+    private long boostEnd;
     protected float stressGenerated;
     protected boolean reversed;
 
@@ -117,11 +120,15 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
         }
     }
 
-    public net.createmod.catnip.animation.LerpedFloat getHeadAnimation() { return headAnimation; }
-    public net.createmod.catnip.animation.LerpedFloat getHeadAngle() { return headAngle; }
     public UUID getOwnerUUID() { return ownerUUID; }
     public String getOwnerName() { return ownerName; }
     public LerpedFloat getBodyAngle() { return bodyAngle; }
+    public int getRemainingTicks() {
+        if (level == null || boostEnd == 0) return 0;
+        return (int) Math.max(0, boostEnd - level.getGameTime());
+    }
+    @Override
+    public float getGeneratedSpeed() { return getRemainingTicks() > 0 ? (reversed ? -GENERATED_RPM : GENERATED_RPM) : 0; }
 
     public void setOwner(UUID ownerUUID, String ownerName) {
         this.ownerUUID = ownerUUID;
@@ -129,7 +136,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
     }
     public void setPokemon(Pokemon pokemon) { this.pokemon = pokemon; }
     public void stopGenerating() {
-        boostTicks = 0;
+        boostEnd = 0;
         stressGenerated = 0;
         updateGeneratedRotation();
         setChanged();
@@ -138,74 +145,11 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
 
     @Override
     public void tick() {
-        if (level != null && !level.isClientSide && boostTicks > 0 && --boostTicks == 0) {
-            stressGenerated = 0;
-            updateGeneratedRotation();
-            syncPodiumState();
+        if (level != null && !level.isClientSide && boostEnd != 0 && level.getGameTime() >= boostEnd) {
             stopGenerating();
-            setChanged();
-            sendData();
-        }
-        if (level != null && level.isClientSide) {
-            tickHeadAnim();
-            tickBodyAnim();
+            syncPodiumState();
         }
         super.tick();
-    }
-
-    public static final float MAX_HEAD_TURN = 60f;
-    private static final float BODY_DEADZONE = 35f;
-    private static final float BODY_CATCHUP = 0.25f;
-
-    private void tickBodyAnim() {
-        float head = headAngle.getValue();
-        float body = bodyAngle.getValue();
-        float diff = AngleHelper.getShortestAngleDiff(body, head);
-        float excess = Math.abs(diff) - BODY_DEADZONE;
-
-        float target = excess > 0 ? body + Math.signum(diff) * excess : body;
-        bodyAngle.chase(target, BODY_CATCHUP, LerpedFloat.Chaser.EXP);
-        bodyAngle.tickChaser();
-
-        bodyAnimation.chase(0, .125f, LerpedFloat.Chaser.exp(.125f));
-        bodyAnimation.tickChaser();
-    }
-
-    private void tickHeadAnim() {
-        headAngle.chase(lookAtTarget(headAngle), 0.25f, LerpedFloat.Chaser.exp(15));
-        headAngle.tickChaser();
-
-        headAnimation.chase(0, 0.25f, LerpedFloat.Chaser.exp(0.25f));
-        headAnimation.tickChaser();
-    }
-
-    private static final double LOOK_RANGE = 10.0; // Look range in blocks
-
-    private float lookAtTarget(LerpedFloat lerpedFloat) {
-        float target = (AngleHelper.horizontalAngle(getBlockState().getOptionalValue(DynamoPodiumBlock.FACING)
-                .orElse(Direction.SOUTH)) + 180) % 360;
-        LocalPlayer player = Minecraft.getInstance().player;
-        if (player != null && !player.isInvisible()) {
-            double x, z, distSqr;
-            double cx = getBlockPos().getX() + 0.5;
-            double cy = getBlockPos().getY() + 0.5;
-            double cz = getBlockPos().getZ() + 0.5;
-            if (isVirtual()) {
-                x = -4;
-                z = -10;
-                distSqr = 0;
-            } else {
-                x = player.getX();
-                z = player.getZ();
-                distSqr = player.distanceToSqr(cx, cy, cz);
-            }
-            if (distSqr <= LOOK_RANGE * LOOK_RANGE) {
-                double dx = x - (getBlockPos().getX() + 0.5);
-                double dz = z - (getBlockPos().getZ() + 0.5);
-                target = AngleHelper.deg(-Mth.atan2(dz, dx)) - 90;
-            }
-        }
-        return lerpedFloat.getValue() + AngleHelper.getShortestAngleDiff(lerpedFloat.getValue(), target);
     }
 
     @Override
@@ -225,6 +169,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
             ownerName = null;
         }
         boostTicks = tag.getInt("boost_ticks");
+        boostEnd = tag.getLong("boost_end");
         stressGenerated = tag.getFloat("stress");
     }
 
@@ -240,6 +185,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
             compound.putString("owner_name", ownerName);
         }
         compound.putInt("boost_ticks", boostTicks);
+        compound.putLong("boost_end", boostEnd);
         compound.putFloat("stress", stressGenerated);
     }
 
@@ -247,7 +193,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
         if (getStateFromBlock() == DynamoPodiumBlock.DynamoPodiumState.EMPTY) return false;
         if (level == null || level.isClientSide) return false;
         if (!(stack.getItem() instanceof BerryItem berryItem)) return false;
-        if (boostTicks > 0) return false;
+        if (getRemainingTicks() > 0) return false;
 
         Pokemon p = getPokemon();
         Berry berry = berryItem.berry();
@@ -257,13 +203,21 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
         boolean likes = DynamoPodiumHelperServer.getPreferredBerryByNature(berry, p);
         boolean dislikes = DynamoPodiumHelperServer.getDislikedBerryByNature(berry, p);
 
+        int ticks;
         if (likes && !dislikes) {
-            stressGenerated = PREFERRED_SU; boostTicks = PREFERRED_TICKS;
+            stressGenerated = PREFERRED_SU;
+            ticks = PREFERRED_TICKS;
+            playFeedAndCrySounds(p, 1.2f);
         } else if (!likes && dislikes) {
-            stressGenerated = DISLIKED_SU; boostTicks = DISLIKED_TICKS;
+            stressGenerated = DISLIKED_SU;
+            ticks = DISLIKED_TICKS;
+            playFeedAndCrySounds(p, 0.8f);
         } else {
-            stressGenerated = NEUTRAL_SU; boostTicks = NEUTRAL_TICKS;
+            stressGenerated = NEUTRAL_SU;
+            ticks = NEUTRAL_TICKS;
+            playFeedAndCrySounds(p, 1f);
         }
+        boostEnd = level.getGameTime() + ticks;
 
         updateGeneratedRotation();
         syncPodiumState();
@@ -271,6 +225,19 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
         sendData();
 
         return true;
+    }
+
+    private void playFeedAndCrySounds(Pokemon p, float pitch) {
+        if (level == null || level.isClientSide) return;
+
+        level.playSound(null, worldPosition, SoundEvents.GENERIC_EAT, SoundSource.BLOCKS, 0.8f, 1.0f);
+
+        ResourceLocation speciesId = p.getSpecies().getResourceIdentifier();
+        ResourceLocation cryId = ResourceLocation.fromNamespaceAndPath(
+                speciesId.getNamespace(), "pokemon." + speciesId.getPath() + ".cry");
+
+        SoundEvent cry = SoundEvent.createVariableRangeEvent(cryId);
+        level.playSound(null, worldPosition, cry, SoundSource.NEUTRAL, 1.0f, pitch);
     }
 
     private void syncPodiumState() {
@@ -284,7 +251,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
     }
 
     private DynamoPodiumBlock.DynamoPodiumState computePodiumState() {
-        if (boostTicks <= 0) return DynamoPodiumBlock.DynamoPodiumState.IDLE;
+        if (getRemainingTicks() <= 0) return DynamoPodiumBlock.DynamoPodiumState.IDLE;
         return stressGenerated >= PREFERRED_SU
                 ? DynamoPodiumBlock.DynamoPodiumState.SUPER_CHARGED
                 : DynamoPodiumBlock.DynamoPodiumState.CHARGED;
@@ -328,11 +295,6 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
     }
 
     @Override
-    public float getGeneratedSpeed() {
-        return boostTicks > 0 ? (reversed ? -GENERATED_RPM : GENERATED_RPM) : 0;
-    }
-
-    @Override
     public float calculateAddedStressCapacity() {
         float speed = Mth.abs(getGeneratedSpeed());
         lastCapacityProvided = speed == 0 ? 0 : stressGenerated / speed;
@@ -348,7 +310,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
 
         MutableComponent nickname = p.getNickname();
         String speciesName = p.getSpecies().getName();
-        int level = p.getLevel();
+        int pLevel = p.getLevel();
         boolean hasNickname = nickname != null;
 
         Nature nature = p.getNature();
@@ -378,7 +340,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
             else CreateLang.builder().text(0xAAAAAA, "OT: ")
                     .text(0xFFFFFF, fallback).forGoggles(tooltip);
         }
-        CreateLang.builder().text("Lv. ").text(String.valueOf(level)).forGoggles(tooltip);
+        CreateLang.builder().text("Lv. ").text(String.valueOf(pLevel)).forGoggles(tooltip);
         CreateLang.builder().text(0xAAAAAA, "Nature: ")
                 .add(Component.translatable(nature.getDisplayName()).withColor(0xFFFFFF))
                 .forGoggles(tooltip);
@@ -390,6 +352,22 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
                     .add(BerryHelper.flavourComponent(disliked)).forGoggles(tooltip);
         }
 
+        int remaining = getRemainingTicks();
+
+        List<Component> kinetic = new ArrayList<>();
+        super.addToGoggleTooltip(kinetic, isPlayerSneaking);
+
+        if (!kinetic.isEmpty() || remaining > 0) {
+            CreateLang.builder().space().forGoggles(tooltip);
+            tooltip.addAll(kinetic);
+        }
+
+        if (remaining > 0 && level != null) {
+            float tps = level.tickRateManager().tickrate();
+            int totalSeconds = (int) Math.ceil(remaining / tps);
+            String time = String.format("%d:%02d", totalSeconds / 60, totalSeconds % 60);
+            CreateLang.builder().text(0xAAAAAA, " Time left: ").text(time).forGoggles(tooltip);
+        }
         return true;
     }
 

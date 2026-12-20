@@ -43,7 +43,15 @@ public class SlugmaBurnerArmType extends ArmInteractionPointType {
         }
 
         @Override
-        public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, boolean simulate) {
+        public void cycleMode() {}
+
+        @Override
+        public Mode getMode() {
+            return Mode.DEPOSIT;
+        }
+
+        @Override
+        public ItemStack extract(ArmBlockEntity armBlockEntity, int slot, int amount, boolean simulate) {
             return ItemStack.EMPTY;
         }
 

@@ -2,6 +2,7 @@ package com.twispan.create_encapsulated.block.dynamo_podium;
 
 import com.cobblemon.mod.common.item.berry.BerryItem;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
+import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.block.IBE;
 import com.twispan.create_encapsulated.block.dynamo_podium.entity.DynamoPodiumBlockEntity;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
@@ -110,6 +111,15 @@ public class DynamoPodiumBlock extends KineticBlock implements IBE<DynamoPodiumB
 
         if (!player.isCreative()) stack.shrink(1);
         return ItemInteractionResult.SUCCESS;
+    }
+
+    public static int getLight(BlockState state) {
+        DynamoPodiumState dpState = state.getValue(STATE);
+        return switch (dpState) {
+            case EMPTY -> 0;
+            case IDLE -> 8;
+            default -> 15;
+        };
     }
 
      public static InteractionResultHolder<ItemStack> tryUseItem(Level level, BlockPos pos,

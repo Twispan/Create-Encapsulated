@@ -36,41 +36,32 @@ public class DynamoPodiumRenderer extends KineticBlockEntityRenderer<DynamoPodiu
     protected void renderSafe(DynamoPodiumBlockEntity be, float partialTicks,
                               PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
         DynamoPodiumBlock.DynamoPodiumState state = be.getStateFromBlock();
+        super.renderSafe(be, partialTicks, ms, buffer, light, overlay);
         if (state == DynamoPodiumBlock.DynamoPodiumState.EMPTY) return;
 
         Pokemon pokemon = be.getPokemon();
         if (pokemon == null) return;
 
-        boolean awake = state.stateIsAtLeast(DynamoPodiumBlock.DynamoPodiumState.CHARGED);
         Direction facing = be.getBlockState().getValue(DynamoPodiumBlock.FACING);
-        float facingYaw = facing.toYRot();
-
-        float headAngleRad = awake
-                ? AngleHelper.rad(be.getHeadAngle().getValue(partialTicks))
-                : AngleHelper.rad(facingYaw);
-        float bodyAngleDeg = awake
-                ? be.getBodyAngle().getValue(partialTicks)
-                : facingYaw;
 
         ms.pushPose();
         ms.translate(0.5, 0.4375, 0.5);
-
         renderShared(ms, null, buffer, be.getLevel(), state, pokemon,
-                be.blockState, bodyAngleDeg, headAngleRad, partialTicks);
+                be.blockState, facing.toYRot(), partialTicks);
         ms.popPose();
-        super.renderSafe(be, partialTicks, ms, buffer, light, overlay);
     }
 
     public static void renderShared(PoseStack ms, @Nullable PoseStack mt, MultiBufferSource source, Level level,
                                     DynamoPodiumBlock.DynamoPodiumState dpState, Pokemon pokemon,
-                                    BlockPokemonState bps, float bodyAngleDeg, float headAngleRad,
-                                    float partialTicks)  {
-        boolean charged = dpState.stateIsAtLeast(DynamoPodiumBlock.DynamoPodiumState.CHARGED);
-        boolean superCharged = dpState.stateIsAtLeast(DynamoPodiumBlock.DynamoPodiumState.SUPER_CHARGED);
-        String pose = !charged ? "sleep" : superCharged ? "active" : "standing";
+                                    BlockPokemonState bps, float bodyYaw, float partialTicks)  {
+        String pose = switch (dpState) {
+            case EMPTY, IDLE -> "sleep";
+            case CHARGED -> "active";
+            case SUPER_CHARGED -> "super_charged";
+        };
 
         Set<String> aspects = new HashSet<>(pokemon.getAspects());
-        aspects.add(superCharged ? "super_charged" : "podium");
+        aspects.add("podium");
 
         ms.pushPose();
         if (mt != null) {
@@ -84,9 +75,7 @@ public class DynamoPodiumRenderer extends KineticBlockEntityRenderer<DynamoPodiu
 
         DynamoPodiumHelperClient.drawPokemon(
                 level, pokemon.getSpecies(), aspects, pose, ms, bps, source,
-                AngleHelper.deg(headAngleRad), bodyAngleDeg,
-                0.0f, 0.0f, 0.0f,
-                partialTicks, LightTexture.FULL_BRIGHT);
+                bodyYaw, partialTicks, LightTexture.FULL_BRIGHT);
         ms.popPose();
     }
 }
