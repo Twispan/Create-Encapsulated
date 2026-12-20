@@ -4,6 +4,9 @@ import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.api.berry.Berry;
 import com.cobblemon.mod.common.api.cooking.Flavour;
 import com.cobblemon.mod.common.item.berry.BerryItem;
+import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormEntityParticlePacket;
+import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormParticlePacket;
+import com.cobblemon.mod.common.particle.CobblemonParticles;
 import com.cobblemon.mod.common.pokeball.PokeBall;
 import com.cobblemon.mod.common.pokemon.Nature;
 import com.cobblemon.mod.common.pokemon.Pokemon;
@@ -11,6 +14,7 @@ import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
+import com.twispan.create_encapsulated.registries.ModParticles;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
 import com.twispan.create_encapsulated.util.BerryHelper;
 import com.twispan.create_encapsulated.util.dynamo_podium.DynamoPodiumHelperServer;
@@ -18,7 +22,7 @@ import com.twispan.create_encapsulated.util.BlockPokemonState;
 
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.math.AngleHelper;
-
+import net.createmod.catnip.math.VecHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -34,9 +38,11 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import org.jetbrains.annotations.Nullable;
@@ -149,6 +155,9 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
             stopGenerating();
             syncPodiumState();
         }
+        if (level != null && !level.isClientSide) {
+            spawnParticles(getStateFromBlock());
+        }
         super.tick();
     }
 
@@ -238,6 +247,19 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
 
         SoundEvent cry = SoundEvent.createVariableRangeEvent(cryId);
         level.playSound(null, worldPosition, cry, SoundSource.NEUTRAL, 1.0f, pitch);
+    }
+
+    protected void spawnParticles(DynamoPodiumBlock.DynamoPodiumState state) {
+        if (level == null || level.isClientSide) return;
+        if (!state.stateIsAtLeast(DynamoPodiumBlock.DynamoPodiumState.CHARGED)) return;
+
+        RandomSource r = level.getRandom();
+        if (r.nextInt(32) != 0) return;
+
+        Vec3 pos = Vec3.atBottomCenterOf(worldPosition).add(0, 0.8, 0);
+        new SpawnSnowstormParticlePacket(
+                ResourceLocation.fromNamespaceAndPath("cobblemon", "thunderbolt_actorbolts"), pos
+        ).sendToPlayersAround(pos.x, pos.y, pos.z, 64.0, level.dimension(), p -> false);
     }
 
     private void syncPodiumState() {

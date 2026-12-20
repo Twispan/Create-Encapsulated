@@ -70,7 +70,7 @@ public class DynamoPodiumRenderer extends KineticBlockEntityRenderer<DynamoPodiu
         }
 
         if (pokemon.getSpecies().getName().equalsIgnoreCase("pikachu")) {
-            ms.scale(0.5f, 0.5f, 0.5f);
+            ms.scale(0.7f, 0.7f, 0.7f);
         }
 
         DynamoPodiumHelperClient.drawPokemon(

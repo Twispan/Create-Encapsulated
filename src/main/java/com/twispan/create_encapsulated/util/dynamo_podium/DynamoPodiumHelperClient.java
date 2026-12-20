@@ -79,6 +79,6 @@ public class DynamoPodiumHelperClient {
         ms.scale(1.5f, 1.5f, 1.5f);
         ms.scale(0.5f, 0.5f, 0.5f);
         ms.mulPose(Axis.XP.rotationDegrees(180.0f));
-        ms.mulPose(Axis.YP.rotationDegrees(180.0f - bodyYaw));
+        ms.mulPose(Axis.YP.rotationDegrees(bodyYaw));
     }
 }

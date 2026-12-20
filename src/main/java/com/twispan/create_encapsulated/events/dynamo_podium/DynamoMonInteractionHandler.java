@@ -145,7 +145,7 @@ public class DynamoMonInteractionHandler {
             });
             e.after(SendOutPokemonHandler.SEND_OUT_DURATION - 0.001f, () -> {
                 if (pokemon.getShiny()) {
-                    Vec3 ringPos = Vec3.atBottomCenterOf(pos).add(0, 0.4375, 0);
+                    Vec3 ringPos = Vec3.atBottomCenterOf(pos).add(0, 0.6, 0);
                     new SpawnSnowstormParticlePacket(
                             ResourceLocation.fromNamespaceAndPath("cobblemon", "shiny_ring"),
                             ringPos

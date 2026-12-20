@@ -1,17 +1,14 @@
 {
   "species": "cobblemon:voltorb",
-  "order": 4,
+  "order": 10,
   "variations": [
     {
       "aspects": ["podium"],
-      "poser": "cobblemon:voltorb_podium",
-      "model": "cobblemon:voltorb.geo",
-      "texture": "cobblemon:textures/pokemon/0100_voltorb/voltorb.png",
-      "layers": []
+      "poser": "cobblemon:voltorb_podium"
     },
     {
-      "aspects": ["shiny", "podium"],
-      "texture": "cobblemon:textures/pokemon/0100_voltorb/voltorb_shiny.png"
+      "aspects": ["hisuian", "podium"],
+      "poser": "cobblemon:hisuian_voltorb_podium"
     }
   ]
 }
