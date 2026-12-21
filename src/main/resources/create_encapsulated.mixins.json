@@ -2,7 +2,13 @@
   "required": true,
   "package": "com.twispan.create_encapsulated.mixins",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["SendOutHotkeyMixin"],
+  "mixins": [
+    "SendOutHotkeyMixin",
+    "BerryHarvesterMixin",
+    "DeployerPokemonInteractionMixin",
+    "DeployerUseAsOwnerMixin",
+    "StockTickerSlugmaCompatibilityMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },

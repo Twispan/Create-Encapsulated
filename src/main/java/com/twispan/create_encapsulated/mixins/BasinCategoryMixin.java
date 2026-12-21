@@ -7,7 +7,6 @@ import com.simibubi.create.compat.jei.category.BasinCategory;
 import com.twispan.create_encapsulated.registries.items.ModItems;
 import mezz.jei.api.gui.builder.IIngredientAcceptor;
 import mezz.jei.api.gui.builder.IRecipeSlotBuilder;
-import net.createmod.catnip.animation.AnimationTickHolder;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

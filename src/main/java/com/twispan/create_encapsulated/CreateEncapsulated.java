@@ -1,6 +1,7 @@
 package com.twispan.create_encapsulated;
 
 import com.cobblemon.mod.common.CobblemonItems;
+import com.simibubi.create.api.contraption.storage.item.MountedItemStorageType;
 import com.twispan.create_encapsulated.client.ModClientSetup;
 import com.twispan.create_encapsulated.client.dynamo_podium.DynamoPodiumPartials;
 import com.twispan.create_encapsulated.client.slugma_burner.SlugmaPartialModels;
@@ -17,7 +18,10 @@ import com.twispan.create_encapsulated.util.FluidMapper;
 import com.twispan.create_encapsulated.util.FluidItemHandler;
 import com.twispan.create_encapsulated.registries.items.ModItems;
 import com.itsfirestorm.world_of_color.api.BottleFillRegistry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -97,6 +101,9 @@ public class CreateEncapsulated {
         // Register mod triggers
         ModTriggers.TRIGGERS.register(modEventBus);
 
+        // Register mod mounted storage types
+        ModMountedStorageTypes.TYPES.register(modEventBus);
+
         // Register client-side events only on the client
         if (FMLEnvironment.dist.isClient()) {
             modEventBus.addListener(ModClientSetup::onRegisterClientExtensions);
@@ -126,6 +133,15 @@ public class CreateEncapsulated {
 
         // Create Behaviors
         event.enqueueWork(ModCreateBehaviours::register);
+
+        //
+        event.enqueueWork(() -> {
+            for (String color : List.of("", "yellow_", "green_", "blue_", "pink_", "black_", "white_")) {
+                Block chest = BuiltInRegistries.BLOCK.get(
+                        ResourceLocation.fromNamespaceAndPath("cobblemon", color + "gilded_chest"));
+                MountedItemStorageType.REGISTRY.register(chest, ModMountedStorageTypes.GILDED_CHEST.get());
+            }
+        });
     }
 
     private void registerPotionBottleFills() {
