@@ -3,6 +3,7 @@ package com.twispan.create_encapsulated.util;
 import com.cobblemon.mod.common.api.scheduling.SchedulingTracker;
 import com.cobblemon.mod.common.client.render.models.blockbench.PosableState;
 import com.twispan.create_encapsulated.network.ClientTickState;
+import net.createmod.ponder.api.level.PonderLevel;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
@@ -45,10 +46,12 @@ public class BlockPokemonState extends PosableState {
         lastNanos = now;
         if (dt > 0.25f) return;
 
+        boolean inPonder = level instanceof PonderLevel;
         TickRateManager trm = level.tickRateManager();
-        if (Minecraft.getInstance().isPaused() || !trm.runsNormally()) return; // pause or /tick freeze
+        if (!inPonder && (Minecraft.getInstance().isPaused() || !trm.runsNormally())) return; // pause or /tick freeze
 
-        float rate = ClientTickState.sprinting ? EffectiveTickRate.get(level) : trm.tickrate();
+        float rate = inPonder ? 20f :
+                ClientTickState.sprinting ? EffectiveTickRate.get(level) : trm.tickrate();
         float delta = dt * rate;
         totalPartialTicks += delta;
         float partial = getCurrentPartialTicks() + delta;

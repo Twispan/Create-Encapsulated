@@ -1,8 +1,12 @@
 package com.twispan.create_encapsulated.plugins.ponder;
 
+import com.cobblemon.mod.common.CobblemonItems;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.kinetics.deployer.DeployerBlockEntity;
+import com.simibubi.create.content.kinetics.gauge.StressGaugeBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
+import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
@@ -122,5 +126,118 @@ public class ModScenes {
                 .text("Slugma Burners can also be fed automatically with Deployers or Mechanical Arms.")
                 .pointAt(util.vector().blockSurface(burner.east(2), Direction.UP));
         scene.idle(80);
+    }
+
+    public static void dynamo_podium(SceneBuilder builder, SceneBuildingUtil util) {
+        CreateSceneBuilder scene = new CreateSceneBuilder(builder);
+        scene.title("dynamo_podium", "Generating Rotational Force using Dynamo Podiums");
+        scene.configureBasePlate(0, 0, 7);
+        scene.showBasePlate();
+        scene.idle(10);
+        BlockPos podium = util.grid().at(4, 2, 3);
+        BlockPos stressometer = util.grid().at(1, 1, 3);
+
+        scene.world().showSection(util.select().fromTo(1, 1, 3, 2, 1, 3), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 1, 3, 4, 1, 3), Direction.DOWN);
+        scene.idle(5);
+        scene.world().showSection(util.select().position(podium), Direction.DOWN);
+        scene.idle(10);
+
+        scene.overlay().showText(40)
+                .attachKeyFrame()
+                .text("Dynamo Podiums are a way to generate SU with electric type Pokémon.")
+                .pointAt(util.vector().blockSurface(podium, Direction.WEST))
+                .placeNearTarget();
+        scene.idle(55);
+
+        scene.overlay().showText(40)
+                .attachKeyFrame()
+                .text("Currently, only Pikachu and Voltorb are the only ones that can produce SU on these.")
+                .pointAt(util.vector().blockSurface(podium, Direction.WEST))
+                .placeNearTarget();
+        scene.idle(55);
+
+        scene.overlay().showText(40)
+                .attachKeyFrame()
+                .text("To place a Pokémon inside the podium, use the throw selected Pokémon hotkey on an empty podium.")
+                .pointAt(util.vector().blockSurface(podium, Direction.WEST))
+                .placeNearTarget();
+        scene.idle(55);
+
+        scene.overlay().showText(60)
+                .attachKeyFrame()
+                .text("The same hotkey can be used to retrieve the Pokémon, alternatively, breaking the podium returns it to your Party, or PC if your party is full.")
+                .pointAt(util.vector().blockSurface(podium, Direction.WEST))
+                .placeNearTarget();
+        scene.idle(75);
+
+        scene.overlay().showControls(util.vector().topOf(podium), Pointing.DOWN, 15).rightClick()
+                .withItem(new ItemStack(CobblemonItems.MAGO_BERRY));
+        scene.idle(7);
+        scene.world().modifyBlock(podium, s -> s.setValue(DynamoPodiumBlock.STATE, DynamoPodiumBlock.DynamoPodiumState.CHARGED), false);
+        scene.idle(5);
+
+        scene.world().setKineticSpeed(util.select().position(podium), 16);
+        scene.world().setKineticSpeed(util.select().fromTo(0, 1, 3, 4, 1, 3), 16);
+        scene.world().modifyBlockEntityNBT(util.select().position(stressometer), StressGaugeBlockEntity.class, nbt -> {
+            nbt.putFloat("Value", 1);
+            nbt.putInt("Color", 0x7FFF00);
+        });
+        scene.effects().rotationSpeedIndicator(util.grid().at(3, 1, 3));
+        scene.idle(10);
+
+        scene.overlay().showText(40)
+                .attachKeyFrame()
+                .text("If you feed the Pokémon a berry it dislikes, it will only generate 512 SU.")
+                .pointAt(util.vector().blockSurface(stressometer, Direction.WEST))
+                .placeNearTarget();
+        scene.idle(55);
+
+        scene.overlay().showControls(util.vector().topOf(podium), Pointing.DOWN, 15).rightClick()
+                .withItem(new ItemStack(CobblemonItems.RAZZ_BERRY));
+        scene.idle(7);
+        scene.world().modifyBlockEntityNBT(util.select().position(stressometer), StressGaugeBlockEntity.class, nbt -> {
+            nbt.putFloat("Value", 0.5f);
+            nbt.putInt("Color", 0x7FFF00);
+        });
+        scene.idle(10);
+
+        scene.overlay().showText(40)
+                .attachKeyFrame()
+                .text("If you feed it a berry that it neither dislikes or likes, it will generate 1024 SU.")
+                .pointAt(util.vector().blockSurface(stressometer, Direction.WEST))
+                .placeNearTarget();
+        scene.idle(55);
+
+        scene.overlay().showControls(util.vector().topOf(podium), Pointing.DOWN, 15).rightClick()
+                .withItem(new ItemStack(CobblemonItems.WIKI_BERRY));
+        scene.idle(7);
+        scene.world().modifyBlock(podium, s -> s.setValue(DynamoPodiumBlock.STATE, DynamoPodiumBlock.DynamoPodiumState.SUPER_CHARGED), false);
+        scene.world().modifyBlockEntityNBT(util.select().position(stressometer), StressGaugeBlockEntity.class, nbt -> {
+            nbt.putFloat("Value", 0.25f);
+            nbt.putInt("Color", 0x7FFF00);
+        });
+        scene.idle(10);
+
+        scene.overlay().showText(40)
+                .attachKeyFrame()
+                .text("If you feed it a berry it likes, it will generate 2048 SU, the highest it can get.")
+                .pointAt(util.vector().blockSurface(stressometer, Direction.WEST))
+                .placeNearTarget();
+        scene.idle(55);
+
+        scene.world().showSection(util.select().fromTo(5, 1, 3, 6, 2, 7), Direction.WEST);
+        scene.world().showSection(util.select().fromTo(6, 0, 7, 6, 2, 7), Direction.WEST);
+        scene.idle(5);
+        scene.world().showSection(util.select().fromTo(3, 0, 7, 5, 0, 7), Direction.DOWN);
+        scene.world().showSection(util.select().fromTo(3, 1, 4, 3, 1, 7), Direction.DOWN);
+
+        scene.overlay().showText(40)
+                .attachKeyFrame()
+                .text("The Pokémon on the podium can also be fed with a Deployer or a Mechanical Arm.")
+                .pointAt(util.vector().blockSurface(podium, Direction.WEST))
+                .placeNearTarget();
+        scene.idle(55);
     }
 }
