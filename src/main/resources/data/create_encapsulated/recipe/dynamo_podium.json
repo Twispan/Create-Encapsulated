@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    " # ",
+    "YSB"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:cut_copper_slab"
+    },
+    "Y": {
+      "item": "world_of_color:yellow_paint"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "B": {
+      "item": "world_of_color:black_paint"
+    }
+  },
+  "result": {
+    "id": "create_encapsulated:dynamo_podium"
+  }
+}
