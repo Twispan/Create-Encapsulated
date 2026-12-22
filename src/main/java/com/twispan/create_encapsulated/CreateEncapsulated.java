@@ -134,7 +134,10 @@ public class CreateEncapsulated {
         // Create Behaviors
         event.enqueueWork(ModCreateBehaviours::register);
 
-        //
+        // Game rules
+        event.enqueueWork(ModGameRules::register);
+
+        // Add every single gilded chest type in the MountedItemStorageType registry.
         event.enqueueWork(() -> {
             for (String color : List.of("", "yellow_", "green_", "blue_", "pink_", "black_", "white_")) {
                 Block chest = BuiltInRegistries.BLOCK.get(

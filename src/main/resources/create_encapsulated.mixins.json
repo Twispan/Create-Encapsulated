@@ -7,6 +7,8 @@
     "BerryHarvesterMixin",
     "DeployerPokemonInteractionMixin",
     "DeployerUseAsOwnerMixin",
+    "SaccharineLeavesConnectMixin",
+    "SaccharineLeavesDrainMixin",
     "StockTickerSlugmaCompatibilityMixin"
   ],
   "injectors": {

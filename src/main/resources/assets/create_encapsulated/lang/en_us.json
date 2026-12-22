@@ -152,5 +152,7 @@
   "create_encapsulated.mark.mark_piping.desc": "A mark for a Pokémon with an interest in fluid networks.",
   "create_encapsulated.mark.mark_imitation": "Imitation Mark",
   "create_encapsulated.mark.mark_imitation.title": "%1$s the Copycat",
-  "create_encapsulated.mark.mark_imitation.desc": "A mark for a copycat Pokémon."
+  "create_encapsulated.mark.mark_imitation.desc": "A mark for a copycat Pokémon.",
+
+  "message.create_encapsulated.honey_radius_limit": "Honey radius %s is out of range, set to %s"
 }
