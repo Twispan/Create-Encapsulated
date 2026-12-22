@@ -1,0 +1,38 @@
+{
+  "display": {
+    "icon": {
+      "id": "cobblemon:pokemon_model",
+      "components": {
+        "cobblemon:pokemon_item": {
+          "species": "cobblemon:slugma",
+          "aspects": [
+            ""
+          ]
+        }
+      }
+    },
+    "title": "Assisted Appliance",
+    "description": "Obtain any Pokémon appliance",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "create_encapsulated:custom/root",
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "create_encapsulated:dynamo_podium",
+              "create_encapsulated:slugma_burner"
+            ]
+          }
+        ],
+        "recipe_id": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "damage": 1,
+  "items": "cobblemon:toxic_orb",
+  "knockback": 0.05,
+  "on_entity_hit": {
+    "type": "create:food_effects",
+    "food_property": {
+      "can_always_eat": true,
+      "effects": [
+        {
+          "effect": {
+            "level": 1,
+            "duration": 100,
+            "id": "minecraft:poison",
+            "neoforge:cures": [
+              "milk",
+              "protected_by_totem"
+            ],
+            "show_icon": true
+          }
+
+        }
+      ],
+      "nutrition": 0,
+      "saturation": 0
+    },
+    "recoverable": false
+  },
+  "reload_ticks": 120,
+  "render_mode": {
+    "type": "create:tumble"
+  },
+  "sound_pitch": 1.2,
+  "velocity_multiplier": 1.45
+}

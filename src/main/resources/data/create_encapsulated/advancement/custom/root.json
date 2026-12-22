@@ -5,7 +5,7 @@
     },
     "title": "Create: Encapsulated",
     "description": "Automation of the Encapsulation™",
-    "background": "cobblemon:textures/block/wood/stripped_apricorn_log.png",
+    "background": "create_encapsulated:textures/block/origin_alloy_bricks.png",
     "frame": "task",
     "show_toast": false,
     "announce_to_chat": false
