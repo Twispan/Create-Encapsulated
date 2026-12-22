@@ -1,4 +1,4 @@
-package com.twispan.create_encapsulated.compat.gilded_chests;
+package com.twispan.create_encapsulated.extras.gilded_chests;
 
 import com.simibubi.create.api.contraption.storage.item.simple.SimpleMountedStorage;
 import com.simibubi.create.api.contraption.storage.item.simple.SimpleMountedStorageType;

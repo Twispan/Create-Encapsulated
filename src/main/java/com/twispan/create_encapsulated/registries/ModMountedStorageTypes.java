@@ -3,7 +3,7 @@ package com.twispan.create_encapsulated.registries;
 import com.simibubi.create.api.contraption.storage.item.MountedItemStorageType;
 import com.simibubi.create.api.registry.CreateRegistries;
 import com.twispan.create_encapsulated.CreateEncapsulated;
-import com.twispan.create_encapsulated.compat.gilded_chests.GildedChestMountedStorageType;
+import com.twispan.create_encapsulated.extras.gilded_chests.GildedChestMountedStorageType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 

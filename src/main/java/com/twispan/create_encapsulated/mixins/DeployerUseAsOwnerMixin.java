@@ -1,7 +1,7 @@
 package com.twispan.create_encapsulated.mixins;
 
 import com.cobblemon.mod.common.pokemon.Pokemon;
-import com.twispan.create_encapsulated.compat.deployers.DeployerOwnerHolder;
+import com.twispan.create_encapsulated.extras.deployers.DeployerOwnerHolder;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;

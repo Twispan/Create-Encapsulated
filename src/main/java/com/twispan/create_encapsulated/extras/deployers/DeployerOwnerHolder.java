@@ -1,4 +1,4 @@
-package com.twispan.create_encapsulated.compat.deployers;
+package com.twispan.create_encapsulated.extras.deployers;
 
 import net.minecraft.world.entity.player.Player;
 
