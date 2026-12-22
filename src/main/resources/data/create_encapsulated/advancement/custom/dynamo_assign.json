@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "create_encapsulated:dynamo_podium"
+    },
+    "title": "Chōzetsu ☆ Dynamic",
+    "description": "Assign Pikachu or Voltorb to a Dynamo Podium",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "create_encapsulated:custom/root",
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:stick"]
+          }
+        ],
+        "recipe_id": ""
+      }
+    }
+  }
+}

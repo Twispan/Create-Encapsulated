@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "cobblemon:tamato_berry"
+    },
+    "title": "The mayor of Yummersville",
+    "description": "Feed a Pokémon assigned to a Dynamo Podium its favorite flavor",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "parent": "create_encapsulated:custom/dynamo_assign",
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:apple"]
+          }
+        ],
+        "recipe_id": ""
+      }
+    }
+  }
+}

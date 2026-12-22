@@ -1,0 +1,9 @@
+{
+  "damage": 5,
+  "items": "#cobblemon:apples",
+"reload_ticks": 15,
+"render_mode": {
+"type": "create:tumble"
+},
+"velocity_multiplier": 1.25
+}

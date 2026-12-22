@@ -5,7 +5,7 @@
     },
     "title": "Put a lid on it",
     "description": "Obtain any type of Pokéball Lid",
-    "frame": "goal",
+    "frame": "task",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": false

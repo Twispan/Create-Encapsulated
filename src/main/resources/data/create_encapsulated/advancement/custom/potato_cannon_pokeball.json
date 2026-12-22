@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "create:potato_cannon"
+    },
+    "title": "Blunt-force capture",
+    "description": "Load and fire a Poké Ball out from a Potato Cannon",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "parent": "create_encapsulated:custom/split_apricorn",
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:blaze_rod"]
+          }
+        ],
+        "recipe_id": ""
+      }
+    }
+  }
+}

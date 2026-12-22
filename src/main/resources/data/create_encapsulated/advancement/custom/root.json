@@ -4,7 +4,7 @@
       "id": "create_encapsulated:create_encapsulated_logo"
     },
     "title": "Create: Encapsulated",
-    "description": "Automation of the Capsulation™",
+    "description": "Automation of the Encapsulation™",
     "background": "cobblemon:textures/block/wood/stripped_apricorn_log.png",
     "frame": "task",
     "show_toast": false,
