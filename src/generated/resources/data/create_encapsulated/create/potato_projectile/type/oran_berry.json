@@ -1,0 +1,13 @@
+{
+  "damage": 5,
+  "items": "cobblemon:oran_berry",
+  "on_block_hit": {
+    "type": "create_encapsulated:plant_berry",
+    "block": "cobblemon:oran_berry"
+  },
+  "reload_ticks": 15,
+  "render_mode": {
+    "type": "create:tumble"
+  },
+  "velocity_multiplier": 1.25
+}

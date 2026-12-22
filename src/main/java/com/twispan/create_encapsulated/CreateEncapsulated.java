@@ -104,6 +104,9 @@ public class CreateEncapsulated {
         // Register mod mounted storage types
         ModMountedStorageTypes.TYPES.register(modEventBus);
 
+        // Register mod potato projectile block hit actions
+        ModPotatoProjectileBlockHitActions.BLOCK_HIT_ACTIONS.register(modEventBus);
+
         // Register client-side events only on the client
         if (FMLEnvironment.dist.isClient()) {
             modEventBus.addListener(ModClientSetup::onRegisterClientExtensions);
