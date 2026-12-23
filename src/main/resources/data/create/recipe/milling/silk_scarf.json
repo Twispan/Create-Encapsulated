@@ -9,15 +9,15 @@
   "results": [
     {
       "count": 1,
-      "item": "minecraft:white_wool"
+     "id": "minecraft:white_wool"
     },
     {
       "count": 2,
-      "item": "minecraft:string"
+     "id": "minecraft:string"
     },
     {
-      "chance": 0.25,
-      "item": "minecraft:white_wool"
+      "chance": 0.50,
+     "id": "minecraft:white_wool"
     }
   ]
 }

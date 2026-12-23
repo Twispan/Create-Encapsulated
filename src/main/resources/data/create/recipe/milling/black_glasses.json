@@ -1,0 +1,27 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:black_glasses"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:iron_ingot"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:tinted_glass"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:tinted_glass"
+    },
+    {
+      "chance": 0.50,
+      "id": "cobblemon:dark_gem"
+    }
+  ]
+}

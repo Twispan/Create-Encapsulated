@@ -1,0 +1,31 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "cobblemon:heat_rock"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:dripstone_block"
+    },
+    {
+      "count": 1,
+      "id": "cobblemon:hard_stone"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:dripstone_block"
+    },
+    {
+      "chance": 0.50,
+     "id": "cobblemon:fire_gem"
+    },
+    {
+      "chance": 0.50,
+      "id": "cobblemon:fire_stone"
+    }
+  ]
+}

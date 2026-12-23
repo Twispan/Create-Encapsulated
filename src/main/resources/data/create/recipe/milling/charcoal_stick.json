@@ -1,0 +1,23 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:charcoal_stick"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:charcoal"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:charcoal"
+    },
+    {
+      "chance": 0.50,
+     "id": "cobblemon:fire_gem"
+    }
+  ]
+}

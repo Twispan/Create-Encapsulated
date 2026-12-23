@@ -9,15 +9,15 @@
   "results": [
     {
       "count": 2,
-      "item": "minecraft:blue_wool"
+     "id": "minecraft:blue_wool"
     },
     {
-      "chance": 0.25,
-      "item": "minecraft:diamond"
+      "chance": 0.50,
+     "id": "minecraft:diamond"
     },
     {
-      "chance": 0.25,
-      "item": "minecraft:diamond"
+      "chance": 0.50,
+     "id": "minecraft:diamond"
     }
   ]
 }

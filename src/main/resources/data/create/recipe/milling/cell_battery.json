@@ -1,0 +1,27 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:cell_battery"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:copper_ingot"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:redstone"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:iron_ingot"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:red_wool"
+    }
+  ]
+}

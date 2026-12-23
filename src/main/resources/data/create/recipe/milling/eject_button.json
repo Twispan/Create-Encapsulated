@@ -1,0 +1,27 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:eject_button"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:iron_ingot"
+    },
+    {
+      "count": 2,
+      "id": "minecraft:gold_nugget"
+    },
+    {
+      "chance": 0.50,
+      "id": "minecraft:gold_nugget"
+    },
+    {
+      "chance": 0.50,
+      "id": "minecraft:iron_ingot"
+    }
+  ]
+}

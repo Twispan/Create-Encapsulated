@@ -12,12 +12,12 @@
       "id": "minecraft:blue_wool"
     },
     {
-      "chance": 0.25,
-      "item": "minecraft:blue_wool"
+      "chance": 0.50,
+     "id": "minecraft:blue_wool"
     },
     {
-      "chance": 0.25,
-      "item": "minecraft:phantom_membrane"
+      "chance": 0.50,
+     "id": "minecraft:phantom_membrane"
     }
   ]
 }

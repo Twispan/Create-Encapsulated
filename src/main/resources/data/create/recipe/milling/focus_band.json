@@ -12,12 +12,12 @@
       "id": "minecraft:leather"
     },
     {
-      "chance": 0.25,
-      "item": "minecraft:blaze_powder"
+      "chance": 0.50,
+     "id": "minecraft:blaze_powder"
     },
     {
-      "chance": 0.25,
-      "item": "minecraft:copper_ingot"
+      "chance": 0.50,
+     "id": "minecraft:copper_ingot"
     }
   ]
 }

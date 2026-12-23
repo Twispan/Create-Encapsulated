@@ -1,0 +1,35 @@
+{
+  "damage": 1,
+  "items": "cobblemon:light_ball",
+  "knockback": 0.05,
+  "on_entity_hit": {
+    "type": "create:food_effects",
+    "food_property": {
+      "can_always_eat": true,
+      "effects": [
+        {
+          "effect": {
+            "level": 1,
+            "duration": 200,
+            "id": "minecraft:glowing",
+            "neoforge:cures": [
+              "milk",
+              "protected_by_totem"
+            ],
+            "show_icon": true
+          }
+
+        }
+      ],
+      "nutrition": 0,
+      "saturation": 0
+    },
+    "recoverable": false
+  },
+  "reload_ticks": 120,
+  "render_mode": {
+    "type": "create:tumble"
+  },
+  "sound_pitch": 1.5,
+  "velocity_multiplier": 1.6
+}

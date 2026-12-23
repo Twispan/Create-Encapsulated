@@ -1,0 +1,31 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "cobblemon:damp_rock"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:dripstone_block"
+    },
+    {
+      "count": 1,
+      "id": "cobblemon:hard_stone"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:dripstone_block"
+    },
+    {
+      "chance": 0.50,
+     "id": "cobblemon:water_gem"
+    },
+    {
+      "chance": 0.50,
+      "id": "cobblemon:water_stone"
+    }
+  ]
+}

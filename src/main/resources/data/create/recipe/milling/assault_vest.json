@@ -1,0 +1,27 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:assault_vest"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 2,
+      "id": "minecraft:armadillo_scute"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:leather_chestplate"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:armadillo_scute"
+    },
+    {
+      "chance": 0.50,
+     "id": "cobblemon:protector"
+    }
+  ]
+}

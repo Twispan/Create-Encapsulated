@@ -1,0 +1,27 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:air_balloon"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:red_wool"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:string"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:phantom_membrane"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:red_wool"
+    }
+  ]
+}

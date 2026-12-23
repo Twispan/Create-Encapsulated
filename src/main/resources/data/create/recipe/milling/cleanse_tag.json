@@ -12,8 +12,8 @@
       "id": "minecraft:paper"
     },
     {
-      "chance": 0.25,
-      "item": "minecraft:bone_meal"
+      "chance": 0.50,
+     "id": "minecraft:bone_meal"
     }
   ]
 }

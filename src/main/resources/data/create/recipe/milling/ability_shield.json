@@ -1,0 +1,28 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:ability_shield"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:iron_ingot"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:shield"
+    },
+    {
+      "chance": 0.50,
+      "count": 2,
+     "id": "minecraft:diamond"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:amethyst_shard"
+    }
+  ]
+}
