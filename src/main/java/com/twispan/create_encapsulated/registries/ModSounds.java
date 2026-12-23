@@ -13,6 +13,7 @@ public class ModSounds {
             DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, CreateEncapsulated.MODID);
 
     public static final Supplier<SoundEvent> SLUGMA_CRY = registerSoundEvents("slugma_cry");
+    public static final Supplier<SoundEvent> STUPID_APPLE = registerSoundEvents("stupid_apple");
 
     public static Supplier<SoundEvent> registerSoundEvents(String name) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CreateEncapsulated.MODID, name);

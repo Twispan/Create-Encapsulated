@@ -6,6 +6,7 @@ import com.twispan.create_encapsulated.block.dynamo_podium.renderer.DynamoPodium
 import com.twispan.create_encapsulated.block.slugma_burner.renderer.SlugmaBurnerRenderer;
 import com.twispan.create_encapsulated.client.dynamo_podium.DynamoPodiumPartials;
 import com.twispan.create_encapsulated.components.StoredPokemon;
+import com.twispan.create_encapsulated.extras.lin.LinOverlay;
 import com.twispan.create_encapsulated.registries.ModComponents;
 import com.twispan.create_encapsulated.registries.ModParticles;
 import com.twispan.create_encapsulated.registries.ModPonders;
@@ -20,7 +21,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
 @EventBusSubscriber(modid = CreateEncapsulated.MODID, value = Dist.CLIENT)
@@ -63,5 +66,16 @@ public class ModClientEvents {
 
         // Ponder
         event.enqueueWork(() -> PonderIndex.addPlugin(new ModPonders()));
+    }
+
+    @SubscribeEvent
+    public static void deployTheLin(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(ResourceLocation.fromNamespaceAndPath(CreateEncapsulated.MODID, "gui/lin"),
+                LinOverlay::render);
+    }
+
+    @SubscribeEvent
+    public static void tickTheLin(ClientTickEvent.Post event) {
+        LinOverlay.tick();
     }
 }

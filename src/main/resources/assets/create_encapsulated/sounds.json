@@ -2,5 +2,9 @@
   "slugma_cry": {
     "sounds": ["create_encapsulated:slugma_cry"],
     "subtitle": "subtitles.create_encapsulated.slugma_cry"
+  },
+  "stupid_apple": {
+    "sounds": ["create_encapsulated:stupid_apple"],
+    "subtitle": "subtitles.create_encapsulated.stupid_apple"
   }
 }

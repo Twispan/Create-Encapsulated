@@ -9,6 +9,7 @@ import com.twispan.create_encapsulated.client.ModClientSetup;
 import com.twispan.create_encapsulated.client.dynamo_podium.DynamoPodiumPartials;
 import com.twispan.create_encapsulated.client.slugma_burner.SlugmaPartialModels;
 import com.twispan.create_encapsulated.client.slugma_burner.SlugmaSpriteShifts;
+import com.twispan.create_encapsulated.extras.lin.StupidApple;
 import com.twispan.create_encapsulated.fluid.MedicinalBrewFluidType;
 import com.twispan.create_encapsulated.fluid.other_medicine.OMedicineFluidType;
 import com.twispan.create_encapsulated.fluid.potions.PotionFluidType;
@@ -142,6 +143,11 @@ public class CreateEncapsulated {
             if (capturedEvent.getPokeBallEntity().getPersistentData().getBoolean("create_encapsulated:shot_from_cannon")) {
                 ModHooks.onMonCapture(capturedEvent.getPlayer());
             }
+            return Unit.INSTANCE;
+        });
+
+        CobblemonEvents.COSMETIC_ITEM_POST.subscribe(Priority.NORMAL, heldEvent -> {
+            StupidApple.stupidApple(heldEvent.getPokemon(), heldEvent.getReceived());
             return Unit.INSTANCE;
         });
 
