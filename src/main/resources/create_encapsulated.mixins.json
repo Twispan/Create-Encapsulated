@@ -17,6 +17,7 @@
   "client": [
     "StockKeeperRequestScreenMixin",
     "BasinAnimationCategoryMixin",
-    "BasinCategoryMixin"
+    "BasinCategoryMixin",
+    "PotatoCannonPokeballParticlesMixin"
   ]
 }

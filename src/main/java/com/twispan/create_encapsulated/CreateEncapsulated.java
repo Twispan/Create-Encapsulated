@@ -1,7 +1,10 @@
 package com.twispan.create_encapsulated;
 
 import com.cobblemon.mod.common.CobblemonItems;
+import com.cobblemon.mod.common.api.Priority;
+import com.cobblemon.mod.common.api.events.CobblemonEvents;
 import com.simibubi.create.api.contraption.storage.item.MountedItemStorageType;
+import com.twispan.create_encapsulated.advancements.ModHooks;
 import com.twispan.create_encapsulated.client.ModClientSetup;
 import com.twispan.create_encapsulated.client.dynamo_podium.DynamoPodiumPartials;
 import com.twispan.create_encapsulated.client.slugma_burner.SlugmaPartialModels;
@@ -18,6 +21,7 @@ import com.twispan.create_encapsulated.util.FluidMapper;
 import com.twispan.create_encapsulated.util.FluidItemHandler;
 import com.twispan.create_encapsulated.registries.items.ModItems;
 import com.itsfirestorm.world_of_color.api.BottleFillRegistry;
+import kotlin.Unit;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -133,6 +137,13 @@ public class CreateEncapsulated {
                 stack -> new ItemStack(CobblemonItems.MOOMOO_MILK),
                 () -> List.of(new FluidStack(NeoForgeMod.MILK.get(), 1))
         );
+
+        CobblemonEvents.POKEMON_CAPTURED.subscribe(Priority.NORMAL, capturedEvent -> {
+            if (capturedEvent.getPokeBallEntity().getPersistentData().getBoolean("create_encapsulated:shot_from_cannon")) {
+                ModHooks.onMonCapture(capturedEvent.getPlayer());
+            }
+            return Unit.INSTANCE;
+        });
 
         // Create Behaviors
         event.enqueueWork(ModCreateBehaviours::register);

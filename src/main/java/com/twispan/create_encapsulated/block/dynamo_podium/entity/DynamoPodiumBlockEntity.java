@@ -4,17 +4,15 @@ import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.api.berry.Berry;
 import com.cobblemon.mod.common.api.cooking.Flavour;
 import com.cobblemon.mod.common.item.berry.BerryItem;
-import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormEntityParticlePacket;
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormParticlePacket;
-import com.cobblemon.mod.common.particle.CobblemonParticles;
 import com.cobblemon.mod.common.pokeball.PokeBall;
 import com.cobblemon.mod.common.pokemon.Nature;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.utility.CreateLang;
+import com.twispan.create_encapsulated.advancements.podium.PodiumHooks;
 import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
-import com.twispan.create_encapsulated.registries.ModParticles;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
 import com.twispan.create_encapsulated.util.BerryHelper;
 import com.twispan.create_encapsulated.util.dynamo_podium.DynamoPodiumHelperServer;
@@ -22,7 +20,6 @@ import com.twispan.create_encapsulated.util.BlockPokemonState;
 
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.math.AngleHelper;
-import net.createmod.catnip.math.VecHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -228,6 +225,8 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
         }
         boostEnd = level.getGameTime() + ticks;
 
+        PodiumHooks.onFeed(p.getOwnerPlayer(), p, berry);
+
         updateGeneratedRotation();
         syncPodiumState();
         setChanged();
@@ -325,10 +324,8 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
 
     @Override
     public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-        boolean defaultTooltip = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-
         Pokemon p = getPokemon();
-        if (p == null || getStateFromBlock() == DynamoPodiumBlock.DynamoPodiumState.EMPTY) return defaultTooltip;
+        if (p == null || getStateFromBlock() == DynamoPodiumBlock.DynamoPodiumState.EMPTY) return false;
 
         MutableComponent nickname = p.getNickname();
         String speciesName = p.getSpecies().getName();

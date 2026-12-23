@@ -460,19 +460,19 @@ public class SlugmaBurnerBlockEntity extends BlazeBurnerBlockEntity implements I
 
         MutableComponent nickname = p.getNickname();
         String speciesName = p.getSpecies().getName();
-        int level = p.getLevel();
+        int pLevel = p.getLevel();
         boolean hasNickname = nickname != null;
 
         int color;
-        if (level < 25) color = 0xFF5555;
-        else if (level < 50) color = 0xFFFF55;
-        else if (level <= 99) color = 0x55FF55;
+        if (pLevel < 25) color = 0xFF5555;
+        else if (pLevel < 50) color = 0xFFFF55;
+        else if (pLevel <= 99) color = 0x55FF55;
         else color = 0x55FFFF;
 
         int percentage;
-        if (level < 25) percentage = 50;
-        else if (level < 50) percentage = 100;
-        else if (level <= 99) percentage = 150;
+        if (pLevel < 25) percentage = 50;
+        else if (pLevel < 50) percentage = 100;
+        else if (pLevel <= 99) percentage = 150;
         else percentage = 200;
 
         String fallback = "MissingNo.";
@@ -498,8 +498,14 @@ public class SlugmaBurnerBlockEntity extends BlazeBurnerBlockEntity implements I
             else CreateLang.builder().text(0xAAAAAA, "OT: ")
                     .text(0xFFFFFF, fallback).forGoggles(tooltip);
         }
-        CreateLang.builder().text("Lv. ").text(color, String.valueOf(level))
+        CreateLang.builder().text("Lv. ").text(color, String.valueOf(pLevel))
                 .text(0xAAAAAA, " ("+percentage+"%)").forGoggles(tooltip);
+        if (remainingBurnTime > 0 && level != null) {
+            float tps = level.tickRateManager().tickrate();
+            int totalSeconds = (int) Math.ceil(remainingBurnTime / tps);
+            String time = String.format("%d:%02d", totalSeconds / 60, totalSeconds % 60);
+            CreateLang.builder().text("Remaining burn time: ").text(time).forGoggles(tooltip);
+        }
 
         return true;
     }

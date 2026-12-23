@@ -10,6 +10,7 @@ import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormParticl
 import com.cobblemon.mod.common.net.serverhandling.storage.SendOutPokemonHandler;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.twispan.create_encapsulated.CreateEncapsulated;
+import com.twispan.create_encapsulated.advancements.podium.PodiumHooks;
 import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
 import com.twispan.create_encapsulated.block.dynamo_podium.entity.DynamoPodiumBlockEntity;
 import com.twispan.create_encapsulated.util.dynamo_podium.DynamoPodiumHelperServer;
@@ -141,6 +142,7 @@ public class DynamoMonInteractionHandler {
             e.setSilent(true);
             e.after(SendOutPokemonHandler.THROW_DURATION, () -> {
                 placed[0] = placeDynamoPodium(player, level, pos, pokemon);
+                PodiumHooks.onPokemonStore(player, level, pos, pokemon);
                 return Unit.INSTANCE;
             });
             e.after(SendOutPokemonHandler.SEND_OUT_DURATION - 0.001f, () -> {

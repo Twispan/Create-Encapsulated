@@ -13,15 +13,7 @@
   "parent": "create_encapsulated:custom/dynamo_assign",
   "criteria": {
     "trigger": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": ["minecraft:apple"]
-          }
-        ],
-        "recipe_id": ""
-      }
+      "trigger": "create_encapsulated:feed_preferred_berry"
     }
   }
 }

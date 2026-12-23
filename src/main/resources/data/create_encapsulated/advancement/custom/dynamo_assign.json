@@ -13,15 +13,7 @@
   "parent": "create_encapsulated:custom/root",
   "criteria": {
     "trigger": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": ["minecraft:stick"]
-          }
-        ],
-        "recipe_id": ""
-      }
+      "trigger": "create_encapsulated:store_mon_in_podium"
     }
   }
 }

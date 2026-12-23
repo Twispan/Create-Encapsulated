@@ -4,6 +4,7 @@ import com.cobblemon.mod.common.CobblemonBlocks;
 import com.simibubi.create.AllFluids;
 import com.simibubi.create.content.fluids.pipes.VanillaFluidTargets;
 import com.twispan.create_encapsulated.CreateEncapsulated;
+import com.twispan.create_encapsulated.advancements.ModHooks;
 import com.twispan.create_encapsulated.registries.ModGameRules;
 import net.createmod.catnip.data.Pair;
 import net.minecraft.core.BlockPos;
@@ -47,6 +48,7 @@ public class SaccharineLeavesDrainMixin {
             if (currentState.getValue(AGE_2) == 2) {
                 if (!simulate) {
                     level.setBlock(current, currentState.setValue(AGE_2, 0), Block.UPDATE_ALL);
+                    ModHooks.onSaccharinePump(level, current);
                 }
                 cir.setReturnValue(new FluidStack(AllFluids.HONEY.get().getSource(), 250));
                 return;

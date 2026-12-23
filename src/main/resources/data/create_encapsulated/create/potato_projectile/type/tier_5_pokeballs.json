@@ -2,5 +2,8 @@
   "damage": 20,
   "items": "#cobblemon:tier_5_poke_balls",
   "reload_ticks": 15,
-  "velocity_multiplier": 1.25
+  "velocity_multiplier": 1.25,
+  "render_mode": {
+    "type": "create:tumble"
+  }
 }

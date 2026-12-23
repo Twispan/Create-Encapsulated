@@ -13,15 +13,7 @@
   "parent": "create_encapsulated:custom/root",
   "criteria": {
     "trigger": {
-      "trigger": "minecraft:inventory_changed",
-      "conditions": {
-        "items": [
-          {
-            "items": ["minecraft:coal"]
-          }
-        ],
-        "recipe_id": ""
-      }
+      "trigger": "create_encapsulated:pump_from_saccharine_leaf"
     }
   }
 }
