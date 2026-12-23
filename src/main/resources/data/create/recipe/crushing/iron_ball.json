@@ -1,0 +1,19 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "item": "cobblemon:iron_ball"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 6,
+      "id": "minecraft:iron_ingot"
+    },
+    {
+      "count": 3,
+      "id": "minecraft:iron_ingot"
+    }
+  ]
+}

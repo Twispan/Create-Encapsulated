@@ -3,11 +3,11 @@
     "icon": {
       "id": "create:potato_cannon"
     },
-    "title": "Blunt-force capture",
-    "description": "Fire a Pokéball from a Potato Cannon and catch a Pokémon with it.",
+    "title": "Blunt-Force Capture",
+    "description": "Fire a Poké Ball from a Potato Cannon and catch a Pokémon with it.",
     "frame": "goal",
     "show_toast": true,
-    "announce_to_chat": false,
+    "announce_to_chat": true,
     "hidden": true
   },
   "parent": "create_encapsulated:custom/split_apricorn",

@@ -1,0 +1,20 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:dragon_fang"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 1,
+      "id": "cobblemon:razor_fang"
+    },
+    {
+      "chance": 0.50,
+      "count": 1,
+     "id": "cobblemon:dragon_gem"
+    }
+  ]
+}

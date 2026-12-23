@@ -1,5 +1,6 @@
 {
   "damage": 5,
+  "knockback": 0.05,
   "items": "#cobblemon:apricorns",
 "reload_ticks": 15,
 "render_mode": {

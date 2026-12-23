@@ -12,8 +12,8 @@
       "id": "minecraft:dried_kelp"
     },
     {
-      "chance": 0.25,
-      "item": "minecraft:dried_kelp"
+      "chance": 0.50,
+     "id": "minecraft:dried_kelp"
     }
   ]
 }

@@ -10,7 +10,7 @@
     "announce_to_chat": false,
     "hidden": false
   },
-  "parent": "create_encapsulated:custom/root",
+  "parent": "create_encapsulated:custom/pokemon_appliances",
   "criteria": {
     "in_inv": {
       "trigger": "minecraft:inventory_changed",

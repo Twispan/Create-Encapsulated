@@ -1,0 +1,31 @@
+{
+  "type": "create:milling",
+  "ingredients": [
+    {
+      "item": "cobblemon:utility_umbrella"
+    }
+  ],
+  "processing_time": 200,
+  "results": [
+    {
+      "count": 1,
+      "id": "minecraft:wool"
+    },
+    {
+      "count": 1,
+      "id": "minecraft:flint"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:wool"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:iron_ingot"
+    },
+    {
+      "chance": 0.50,
+     "id": "minecraft:red_wool"
+    }
+  ]
+}
