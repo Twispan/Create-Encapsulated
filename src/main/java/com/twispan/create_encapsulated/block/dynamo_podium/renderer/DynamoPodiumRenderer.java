@@ -43,17 +43,18 @@ public class DynamoPodiumRenderer extends KineticBlockEntityRenderer<DynamoPodiu
         if (pokemon == null) return;
 
         Direction facing = be.getBlockState().getValue(DynamoPodiumBlock.FACING);
+        Set<String> syncedAspects = be.getRenderAspects();
 
         ms.pushPose();
         ms.translate(0.5, 0.4375, 0.5);
-        renderShared(ms, null, buffer, be.getLevel(), state, pokemon,
-                be.blockState, facing.toYRot(), partialTicks);
+        renderShared(ms, null, buffer, be.getLevel(), state, syncedAspects,
+                pokemon, be.blockState, facing.toYRot(), partialTicks);
         ms.popPose();
     }
 
     public static void renderShared(PoseStack ms, @Nullable PoseStack mt, MultiBufferSource source, Level level,
-                                    DynamoPodiumBlock.DynamoPodiumState dpState, Pokemon pokemon,
-                                    BlockPokemonState bps, float bodyYaw, float partialTicks)  {
+                                    DynamoPodiumBlock.DynamoPodiumState dpState, Set<String> syncedAspects,
+                                    Pokemon pokemon, BlockPokemonState bps, float bodyYaw, float partialTicks)  {
         String pose = switch (dpState) {
             case EMPTY, IDLE -> "sleep";
             case CHARGED -> "active";
@@ -61,6 +62,7 @@ public class DynamoPodiumRenderer extends KineticBlockEntityRenderer<DynamoPodiu
         };
 
         Set<String> aspects = new HashSet<>(pokemon.getAspects());
+        aspects.addAll(syncedAspects);
         aspects.add("podium");
 
         ms.pushPose();

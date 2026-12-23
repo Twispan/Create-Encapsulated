@@ -25,6 +25,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -44,9 +46,7 @@ import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implements IHaveGoggleInformation {
 
@@ -57,6 +57,8 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
 
     protected LerpedFloat headAnimation;
     protected LerpedFloat headAngle;
+
+    private Set<String> renderAspects = new HashSet<>();
 
     private Pokemon pokemon;
 
@@ -130,6 +132,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
         if (level == null || boostEnd == 0) return 0;
         return (int) Math.max(0, boostEnd - level.getGameTime());
     }
+    public Set<String> getRenderAspects() { return renderAspects; }
     @Override
     public float getGeneratedSpeed() { return getRemainingTicks() > 0 ? (reversed ? -GENERATED_RPM : GENERATED_RPM) : 0; }
 
@@ -174,25 +177,36 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
             ownerUUID = null;
             ownerName = null;
         }
+        if (clientPacket) {
+            Set<String> synced = new HashSet<>();
+            tag.getList("RenderAspects", Tag.TAG_STRING)
+                    .forEach(t -> synced.add(t.getAsString()));
+            renderAspects = synced;
+        }
         boostTicks = tag.getInt("boost_ticks");
         boostEnd = tag.getLong("boost_end");
         stressGenerated = tag.getFloat("stress");
     }
 
     @Override
-    public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
-        super.write(compound, registries, clientPacket);
+    public void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+        super.write(tag, registries, clientPacket);
         RegistryAccess registryAccess = registryAccess(registries);
         if (registryAccess != null && pokemon != null) {
-            DynamoPodiumHelperServer.savePokemon(compound, registryAccess, this.pokemon);
+            DynamoPodiumHelperServer.savePokemon(tag, registryAccess, this.pokemon);
         }
         if (ownerUUID != null && ownerName != null) {
-            compound.putUUID("owner", ownerUUID);
-            compound.putString("owner_name", ownerName);
+            tag.putUUID("owner", ownerUUID);
+            tag.putString("owner_name", ownerName);
         }
-        compound.putInt("boost_ticks", boostTicks);
-        compound.putLong("boost_end", boostEnd);
-        compound.putFloat("stress", stressGenerated);
+        if (clientPacket && pokemon != null) {
+            ListTag list = new ListTag();
+            pokemon.getAspects().forEach(a -> list.add(StringTag.valueOf(a)));
+            tag.put("RenderAspects", list);
+        }
+        tag.putInt("boost_ticks", boostTicks);
+        tag.putLong("boost_end", boostEnd);
+        tag.putFloat("stress", stressGenerated);
     }
 
     public boolean tryFeedBerry(ItemStack stack, boolean simulate) {
