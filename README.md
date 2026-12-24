@@ -1,5 +1,9 @@
-Create: Encapsulated overhauls Cobblemon's crafting recipes to be better integrated within the Create mod's progression system. This mod features Poke Ball crafting via lids and Sequential Assembly, as well as a new item system: Paint. Paints are based on the 16 available dyes in Minecraft, but now interchangeable between liquid and portable bottled form.
+Create: Encapsulated aims to be a complete bridge between the Cobblemon and Create mods. The mod adds features such as:
 
-Every single medicine item (Potions, Status Heals, etc) now have their own liquid form and associated mixing recipes.
+    Every single Medicine item (Potions, Status Heals, etc) now have their own liquid form and associated mixing recipe. And Moomoo Milk can deposit Milk into Basins.
 
-There are also Miscellaneous Create recipes for various Cobblemon items 
+    New blocks linked to Create functions that require the assistance of a specific Pokemon to function.
+
+    Tons of new crafting recipes for Create and Cobblemon's items, including some compatability with other mods in the ecosystem.
+
+And more! Check out the mod's Wiki Page for more information regarding Recipes and Mod Interactions, or if you have any questions regarding the mod!
