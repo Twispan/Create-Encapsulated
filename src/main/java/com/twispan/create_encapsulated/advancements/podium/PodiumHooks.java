@@ -20,10 +20,9 @@ public class PodiumHooks {
     }
 
     // This hook feels redundant as the Pokémon likes or dislikes logic is already implemented on the block entity.
-    public static void onFeed(ServerPlayer player, Pokemon pokemon, Berry berry) {
-        if (player == null || player.hasDisconnected()  || pokemon == null || berry == null) return;
-        boolean trigger = BerryHelper.likesBerry(berry, pokemon.getNature());
+    public static void onFeed(ServerPlayer player) {
+        if (player == null || player.hasDisconnected()) return;
 
-        if (trigger) ModTriggers.FEED_PREFERRED_BERRY.get().trigger(player);
+        ModTriggers.FEED_PREFERRED_BERRY.get().trigger(player);
     }
 }

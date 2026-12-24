@@ -1,6 +1,7 @@
 package com.twispan.create_encapsulated.block.dynamo_podium;
 
 import com.cobblemon.mod.common.item.berry.BerryItem;
+import com.cobblemon.mod.common.item.interactive.CandyItem;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.block.IBE;
@@ -11,6 +12,7 @@ import net.createmod.catnip.lang.Lang;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -110,6 +112,16 @@ public class DynamoPodiumBlock extends KineticBlock implements IBE<DynamoPodiumB
                                                        @NotNull Level level, @NotNull BlockPos pos,
                                                        @NotNull Player player, @NotNull InteractionHand hand,
                                                        @NotNull BlockHitResult hitResult) {
+        if (stack.getItem() instanceof CandyItem) {
+            if (level.isClientSide)
+                return ItemInteractionResult.SUCCESS;
+
+            boolean fed = player instanceof ServerPlayer serverPlayer
+                    && level.getBlockEntity(pos) instanceof DynamoPodiumBlockEntity be
+                    && be.tryFeedXPCandy(serverPlayer, stack);
+
+            return fed ? ItemInteractionResult.SUCCESS : ItemInteractionResult.FAIL;
+        }
         if (!(stack.getItem() instanceof BerryItem))
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (level.isClientSide)
@@ -133,7 +145,7 @@ public class DynamoPodiumBlock extends KineticBlock implements IBE<DynamoPodiumB
     }
 
      public static InteractionResultHolder<ItemStack> tryUseItem(Level level, BlockPos pos,
-                                                         ItemStack stack, boolean simulate) {
+                                                                 ItemStack stack, boolean simulate) {
          if (!(level.getBlockEntity(pos) instanceof DynamoPodiumBlockEntity podium))
              return InteractionResultHolder.fail(ItemStack.EMPTY);
          if (!podium.tryFeedBerry(stack, simulate))

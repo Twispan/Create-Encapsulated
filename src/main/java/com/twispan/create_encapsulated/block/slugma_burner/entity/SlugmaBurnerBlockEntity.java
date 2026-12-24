@@ -1,5 +1,6 @@
 package com.twispan.create_encapsulated.block.slugma_burner.entity;
 
+import com.cobblemon.mod.common.item.interactive.CandyItem;
 import com.cobblemon.mod.common.pokeball.PokeBall;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 
@@ -11,6 +12,8 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.twispan.create_encapsulated.advancements.slugma.SlugmaBurnerHooks;
+import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
+import com.twispan.create_encapsulated.block.slugma_burner.SlugmaBurnerBlock;
 import com.twispan.create_encapsulated.components.StoredPokemon;
 import com.twispan.create_encapsulated.registries.ModComponents;
 import com.twispan.create_encapsulated.registries.ModParticles;
@@ -69,6 +72,8 @@ public class SlugmaBurnerBlockEntity extends BlazeBurnerBlockEntity implements I
     private UUID ownerUUID;
     private String ownerName;
 
+    private static int timeRemaining;
+
     public SlugmaBurnerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
         pokemonState = new BlockPokemonState();
@@ -94,6 +99,14 @@ public class SlugmaBurnerBlockEntity extends BlazeBurnerBlockEntity implements I
         if (level.isClientSide()) {
             tickHeadAnim();
             tickBodyAnim();
+        }
+
+        if (level.isClientSide() && !isCreative() && remainingBurnTime > 0) {
+            remainingBurnTime--;
+        }
+
+        if (!level.isClientSide() && remainingBurnTime > 0 && level.getGameTime() % 100 == 0) {
+            sendData();
         }
         super.tick();
     }
@@ -324,6 +337,7 @@ public class SlugmaBurnerBlockEntity extends BlazeBurnerBlockEntity implements I
             BlazeBurnerBlock.HeatLevel prev = getHeatLevelFromBlock();
             playSound();
             updateBlockState();
+            notifyUpdate();
 
             MinecraftServer server = level.getServer();
 
@@ -337,6 +351,23 @@ public class SlugmaBurnerBlockEntity extends BlazeBurnerBlockEntity implements I
                         .125f + level.random.nextFloat() * .125f, 1 + level.random.nextFloat() * .25f);
         }
 
+        return true;
+    }
+
+    public boolean tryFeedXPCandy(ServerPlayer player, ItemStack stack) {
+        if (getHeatLevel() == BlazeBurnerBlock.HeatLevel.NONE) return false;
+        if (!(stack.getItem() instanceof CandyItem candyItem)) return false;
+        if (level == null || level.isClientSide) return false;
+        if (!player.getUUID().equals(ownerUUID)) return false;
+
+        Pokemon p = getPokemon();
+        if (p == null) return false;
+
+        var result = candyItem.applyToPokemon(player, stack, p);
+        if (result == null || !result.getResult().consumesAction()) return false;
+
+        setChanged();
+        sendData();
         return true;
     }
 
@@ -504,7 +535,7 @@ public class SlugmaBurnerBlockEntity extends BlazeBurnerBlockEntity implements I
             float tps = level.tickRateManager().tickrate();
             int totalSeconds = (int) Math.ceil(remainingBurnTime / tps);
             String time = String.format("%d:%02d", totalSeconds / 60, totalSeconds % 60);
-            CreateLang.builder().text("Remaining burn time: ").text(time).forGoggles(tooltip);
+            CreateLang.builder().text(0xAAAAAA, "Remaining burn time: ").text(time).forGoggles(tooltip);
         }
 
         return true;

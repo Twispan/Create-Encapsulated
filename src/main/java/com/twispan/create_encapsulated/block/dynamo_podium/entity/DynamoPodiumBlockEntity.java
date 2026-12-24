@@ -3,7 +3,10 @@ package com.twispan.create_encapsulated.block.dynamo_podium.entity;
 import com.cobblemon.mod.common.Cobblemon;
 import com.cobblemon.mod.common.api.berry.Berry;
 import com.cobblemon.mod.common.api.cooking.Flavour;
+import com.cobblemon.mod.common.api.pokemon.experience.SidemodExperienceSource;
+import com.cobblemon.mod.common.api.tags.CobblemonItemTags;
 import com.cobblemon.mod.common.item.berry.BerryItem;
+import com.cobblemon.mod.common.item.interactive.CandyItem;
 import com.cobblemon.mod.common.net.messages.client.effect.SpawnSnowstormParticlePacket;
 import com.cobblemon.mod.common.pokeball.PokeBall;
 import com.cobblemon.mod.common.pokemon.Nature;
@@ -11,6 +14,7 @@ import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.utility.CreateLang;
+import com.twispan.create_encapsulated.CreateEncapsulated;
 import com.twispan.create_encapsulated.advancements.podium.PodiumHooks;
 import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
@@ -71,9 +75,16 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
     protected boolean reversed;
 
     private static final float GENERATED_RPM = 16f;
+
+    private static final int MIN_MAX_TICKS = 12000; // 10m
+    private static final int LV25_MAX_TICKS = 18000; // 15m
+    private static final int LV50_MAX_TICKS = 24000; // 20m
+    private static final int MAX_MAX_TICKS = 36000; // 30m
+
     private static final int PREFERRED_TICKS = 6000; // 5m
     private static final int NEUTRAL_TICKS = 3000; // 2m30s
     private static final int DISLIKED_TICKS = 1500; // 1m15s
+
     private static final float PREFERRED_SU = 2048f;
     private static final float NEUTRAL_SU = 1024f;
     private static final float DISLIKED_SU = 512f;
@@ -213,39 +224,74 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
         if (getStateFromBlock() == DynamoPodiumBlock.DynamoPodiumState.EMPTY) return false;
         if (level == null || level.isClientSide) return false;
         if (!(stack.getItem() instanceof BerryItem berryItem)) return false;
-        if (getRemainingTicks() > 0) return false;
 
         Pokemon p = getPokemon();
         Berry berry = berryItem.berry();
+        int maxTicks;
         if (p == null || berry == null) return false;
-        if (simulate) return true;
+        if (p.getLevel() < 25) {
+            maxTicks = MIN_MAX_TICKS;
+        } else if (p.getLevel() < 50) {
+            maxTicks = LV25_MAX_TICKS;
+        } else if (p.getLevel() < 100) {
+            maxTicks = LV50_MAX_TICKS;
+        } else {
+            maxTicks = MAX_MAX_TICKS;
+        }
 
         boolean likes = DynamoPodiumHelperServer.getPreferredBerryByNature(berry, p);
         boolean dislikes = DynamoPodiumHelperServer.getDislikedBerryByNature(berry, p);
 
         int ticks;
+        float su;
+        float pitch;
         if (likes && !dislikes) {
-            stressGenerated = PREFERRED_SU;
+            su = PREFERRED_SU;
             ticks = PREFERRED_TICKS;
-            playFeedAndCrySounds(p, 1.2f);
+            pitch = 1.2f;
         } else if (!likes && dislikes) {
-            stressGenerated = DISLIKED_SU;
+            su = DISLIKED_SU;
             ticks = DISLIKED_TICKS;
-            playFeedAndCrySounds(p, 0.8f);
+            pitch = 0.8f;
         } else {
-            stressGenerated = NEUTRAL_SU;
+            su = NEUTRAL_SU;
             ticks = NEUTRAL_TICKS;
-            playFeedAndCrySounds(p, 1f);
+            pitch = 1f;
         }
-        boostEnd = level.getGameTime() + ticks;
 
-        PodiumHooks.onFeed(p.getOwnerPlayer(), p, berry);
+        int remaining = getRemainingTicks();
+        if (remaining > 0 && su < stressGenerated) return false;
+        if (su > stressGenerated) remaining = 0;
+        if (ticks > maxTicks - remaining) return false;
+        if (simulate) return true;
+
+        stressGenerated = su;
+        boostEnd = level.getGameTime() + remaining + ticks;
+        playFeedAndCrySounds(p, pitch);
+        if (likes && !dislikes) PodiumHooks.onFeed(p.getOwnerPlayer());
 
         updateGeneratedRotation();
         syncPodiumState();
         setChanged();
         sendData();
 
+        return true;
+    }
+
+    public boolean tryFeedXPCandy(ServerPlayer player, ItemStack stack) {
+        if (getStateFromBlock() == DynamoPodiumBlock.DynamoPodiumState.EMPTY) return false;
+        if (!(stack.getItem() instanceof CandyItem candyItem)) return false;
+        if (level == null || level.isClientSide) return false;
+        if (!player.getUUID().equals(ownerUUID)) return false;
+
+        Pokemon p = getPokemon();
+        if (p == null) return false;
+
+        var result = candyItem.applyToPokemon(player, stack, p);
+        if (result == null || !result.getResult().consumesAction()) return false;
+
+        setChanged();
+        sendData();
         return true;
     }
 

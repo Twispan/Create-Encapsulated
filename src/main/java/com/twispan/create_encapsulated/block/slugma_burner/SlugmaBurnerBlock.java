@@ -1,5 +1,6 @@
 package com.twispan.create_encapsulated.block.slugma_burner;
 
+import com.cobblemon.mod.common.item.interactive.CandyItem;
 import com.simibubi.create.AllItems;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
@@ -12,6 +13,8 @@ import com.twispan.create_encapsulated.registries.blocks.ModBlocks;
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -31,6 +34,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePrope
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -84,6 +88,24 @@ public class SlugmaBurnerBlock extends BlazeBurnerBlock {
 
         builder.withPool(poolBuilder.setRolls(ConstantValue.exactly(1)));
         return builder;
+    }
+
+    @Override
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack stack, @NotNull BlockState state,
+                                                       @NotNull Level level, @NotNull BlockPos pos,
+                                                       @NotNull Player player, @NotNull InteractionHand hand,
+                                                       @NotNull BlockHitResult hitResult) {
+        if (stack.getItem() instanceof CandyItem) {
+            if (level.isClientSide)
+                return ItemInteractionResult.SUCCESS;
+
+            boolean fed = player instanceof ServerPlayer serverPlayer
+                    && level.getBlockEntity(pos) instanceof SlugmaBurnerBlockEntity be
+                    && be.tryFeedXPCandy(serverPlayer, stack);
+
+            return fed ? ItemInteractionResult.SUCCESS : ItemInteractionResult.FAIL;
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
     @Override
