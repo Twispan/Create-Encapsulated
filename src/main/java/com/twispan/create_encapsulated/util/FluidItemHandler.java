@@ -43,13 +43,13 @@ public class FluidItemHandler implements IFluidHandlerItem {
     }
 
     @Override
-    public int fill(FluidStack resource, IFluidHandler.FluidAction action) {
+    public int fill(@NotNull FluidStack resource, IFluidHandler.@NotNull FluidAction action) {
         return 0; // Cannot fill this item
     }
 
     // Required to add the correct version of this method for it to work
     @Override
-    public @NotNull FluidStack drain(FluidStack resource, IFluidHandler.FluidAction action) {
+    public @NotNull FluidStack drain(FluidStack resource, IFluidHandler.@NotNull FluidAction action) {
         if (resource.isEmpty() || !FluidStack.isSameFluidSameComponents(resource, fluidStack)) {
             return FluidStack.EMPTY;
         }
@@ -57,7 +57,7 @@ public class FluidItemHandler implements IFluidHandlerItem {
     }
 
     // Method that is cool and awesome and actually does what I'm asking for
-    public @NotNull FluidStack drain(int maxDrain, IFluidHandler.FluidAction action) {
+    public @NotNull FluidStack drain(int maxDrain, IFluidHandler.@NotNull FluidAction action) {
         if (maxDrain <= 0 || fluidStack.isEmpty()) {
             return FluidStack.EMPTY; // Still returns nothing if the container is empty
         }

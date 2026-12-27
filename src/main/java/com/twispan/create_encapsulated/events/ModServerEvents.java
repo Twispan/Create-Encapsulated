@@ -31,8 +31,6 @@ public class ModServerEvents {
     public static void registerTheLin(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(ApplePayload.TYPE, ApplePayload.STREAM_CODEC,
-                ((applePayload, i) -> {
-                    LinOverlay.start();
-                }));
+                ((applePayload, i) -> LinOverlay.start()));
     }
 }

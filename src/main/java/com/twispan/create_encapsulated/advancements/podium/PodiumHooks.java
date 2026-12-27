@@ -19,7 +19,6 @@ public class PodiumHooks {
         ModTriggers.STORE_MON_IN_PODIUM.get().trigger(player);
     }
 
-    // This hook feels redundant as the Pokémon likes or dislikes logic is already implemented on the block entity.
     public static void onFeed(ServerPlayer player) {
         if (player == null || player.hasDisconnected()) return;
 

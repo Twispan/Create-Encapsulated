@@ -1,7 +1,6 @@
 package com.twispan.create_encapsulated.registries.items;
 
 import com.twispan.create_encapsulated.CreateEncapsulated;
-import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
 import com.twispan.create_encapsulated.block.slugma_burner.SlugmaBurnerBlock;
 import com.twispan.create_encapsulated.block.slugma_burner.item.SlugmaBurnerBlockItem;
 import com.twispan.create_encapsulated.registries.blocks.ModBlocks;

@@ -12,8 +12,6 @@ import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.twispan.create_encapsulated.advancements.slugma.SlugmaBurnerHooks;
-import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
-import com.twispan.create_encapsulated.block.slugma_burner.SlugmaBurnerBlock;
 import com.twispan.create_encapsulated.components.StoredPokemon;
 import com.twispan.create_encapsulated.registries.ModComponents;
 import com.twispan.create_encapsulated.registries.ModParticles;
@@ -71,8 +69,6 @@ public class SlugmaBurnerBlockEntity extends BlazeBurnerBlockEntity implements I
 
     private UUID ownerUUID;
     private String ownerName;
-
-    private static int timeRemaining;
 
     public SlugmaBurnerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);

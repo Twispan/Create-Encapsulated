@@ -28,7 +28,7 @@ public class BasinAnimationCategoryMixin {
     )
     private void create_encapsulated$drawMixerCategoryWithSlugma(AnimatedBlazeBurner instance, GuiGraphics graphics,
                                                                  int xOffset, int yOffset, Operation<Void> original,
-                                                                 @Local HeatCondition heatCondition) {
+                                                                 @Local(name = "requiredHeat") HeatCondition heatCondition) {
 
         int PHASE_TICKS = 40;
         int phase = (AnimationTickHolder.getTicks() / PHASE_TICKS) % 2;

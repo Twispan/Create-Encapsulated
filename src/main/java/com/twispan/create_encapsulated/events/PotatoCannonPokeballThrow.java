@@ -8,8 +8,6 @@ import com.cobblemon.mod.common.item.PokeBallItem;
 import com.cobblemon.mod.common.pokeball.PokeBall;
 import com.simibubi.create.content.equipment.potatoCannon.PotatoProjectileEntity;
 import com.twispan.create_encapsulated.CreateEncapsulated;
-import com.twispan.create_encapsulated.advancements.ModHooks;
-import net.minecraft.client.Minecraft;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

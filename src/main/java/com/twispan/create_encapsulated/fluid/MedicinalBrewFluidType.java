@@ -6,6 +6,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.fluids.FluidType;
+import org.jetbrains.annotations.NotNull;
 
 public class MedicinalBrewFluidType extends FluidType {
     public MedicinalBrewFluidType(Properties props) {
@@ -13,22 +14,22 @@ public class MedicinalBrewFluidType extends FluidType {
     }
 
     @Override
-    public boolean canConvertToSource(FluidState state, LevelReader reader, BlockPos pos) {
+    public boolean canConvertToSource(@NotNull FluidState state, @NotNull LevelReader reader, @NotNull BlockPos pos) {
         return false;
     }
 
     @Override
-    public boolean canDrownIn(LivingEntity entity) {
+    public boolean canDrownIn(@NotNull LivingEntity entity) {
         return true;
     }
 
     @Override
-    public boolean canExtinguish(Entity entity) {
+    public boolean canExtinguish(@NotNull Entity entity) {
         return true;
     }
 
     @Override
-    public boolean canHydrate(Entity entity) {
+    public boolean canHydrate(@NotNull Entity entity) {
         return false;
     }
 }

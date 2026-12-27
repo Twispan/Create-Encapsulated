@@ -1,7 +1,5 @@
 package com.twispan.create_encapsulated.registries;
 
-import com.cobblemon.mod.common.CobblemonBlocks;
-import com.cobblemon.mod.common.api.berry.Berry;
 import com.cobblemon.mod.common.block.BerryBlock;
 import com.simibubi.create.api.equipment.potatoCannon.PotatoCannonProjectileType;
 import com.simibubi.create.api.registry.CreateRegistries;

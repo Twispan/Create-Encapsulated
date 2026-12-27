@@ -30,13 +30,17 @@ public record PlantBerry(Holder<Block> berryPlant) implements PotatoProjectileBl
 
         BlockPos hitPos = ray.getBlockPos();
         if (level instanceof Level l && !l.isLoaded(hitPos)) return true;
+
         Direction face = ray.getDirection();
         if (face != Direction.UP) return false;
+
         BlockPos placePos = hitPos.relative(face);
         if (!level.getBlockState(placePos).canBeReplaced()) return false;
         if (!(berryPlant.value() instanceof BerryBlock)) return false;
+
         BlockState berryState = berryPlant.value().defaultBlockState();
         if (!berryState.canSurvive(level, placePos)) return false;
+
         level.setBlock(placePos, berryState, Block.UPDATE_ALL);
         return true;
     }

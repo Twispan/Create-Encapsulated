@@ -34,7 +34,8 @@ public class MedicinalBrewFluid extends Fluid {
     }
 
     @Override
-    protected boolean canBeReplacedWith(FluidState fluidState, BlockGetter blockGetter, BlockPos pos, Fluid fluid, Direction direction) {
+    protected boolean canBeReplacedWith(@NotNull FluidState fluidState, @NotNull BlockGetter blockGetter,
+                                        @NotNull BlockPos pos, @NotNull Fluid fluid, @NotNull Direction direction) {
         return false;
     }
 
@@ -44,47 +45,49 @@ public class MedicinalBrewFluid extends Fluid {
     }
 
     @Override
-    public boolean isSource(FluidState state) {
+    public boolean isSource(@NotNull FluidState state) {
         return true;
     }
 
     @Override
-    public int getAmount(FluidState state) {
+    public int getAmount(@NotNull FluidState state) {
         return 8;
     }
 
     @Override
-    protected @NotNull BlockState createLegacyBlock(FluidState state) {
+    protected @NotNull BlockState createLegacyBlock(@NotNull FluidState state) {
         return Blocks.AIR.defaultBlockState(); // No world block
     }
 
     @Override
-    protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
+    protected void createFluidStateDefinition(StateDefinition.@NotNull Builder<Fluid, FluidState> builder) {
         // No states needed for non-flowing fluid
     }
 
     @Override
-    public @NotNull Vec3 getFlow(BlockGetter blockGetter, BlockPos pos, FluidState fluidState) {
+    public @NotNull Vec3 getFlow(@NotNull BlockGetter blockGetter, @NotNull BlockPos pos,
+                                 @NotNull FluidState fluidState) {
         return Vec3.ZERO; // No flow since this fluid doesn't exist in world
     }
 
     @Override
-    public int getTickDelay(LevelReader levelReader) {
+    public int getTickDelay(@NotNull LevelReader levelReader) {
         return 0;
     }
 
     @Override
-    public float getHeight(FluidState fluidState, BlockGetter blockGetter, BlockPos pos) {
+    public float getHeight(@NotNull FluidState fluidState, @NotNull BlockGetter blockGetter, @NotNull BlockPos pos) {
         return 0.0F; // No height since this fluid doesn't exist in world
     }
 
     @Override
-    public float getOwnHeight(FluidState fluidState) {
+    public float getOwnHeight(@NotNull FluidState fluidState) {
         return 0.0F; // No height
     }
 
     @Override
-    public @NotNull VoxelShape getShape(FluidState fluidState, BlockGetter blockGetter, BlockPos pos) {
+    public @NotNull VoxelShape getShape(@NotNull FluidState fluidState, @NotNull BlockGetter blockGetter,
+                                        @NotNull BlockPos pos) {
         return Shapes.empty(); // No collision shape
     }
 

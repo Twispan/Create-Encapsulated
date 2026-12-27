@@ -3,7 +3,6 @@ package com.twispan.create_encapsulated.block.dynamo_podium;
 import com.cobblemon.mod.common.item.berry.BerryItem;
 import com.cobblemon.mod.common.item.interactive.CandyItem;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
-import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.foundation.block.IBE;
 import com.twispan.create_encapsulated.block.dynamo_podium.entity.DynamoPodiumBlockEntity;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
@@ -22,7 +21,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -72,7 +70,8 @@ public class DynamoPodiumBlock extends KineticBlock implements IBE<DynamoPodiumB
     }
 
     @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+    protected @NotNull VoxelShape getCollisionShape(@NotNull BlockState state, @NotNull BlockGetter level,
+                                                    @NotNull BlockPos pos, @NotNull CollisionContext context) {
         return SHAPE;
     }
 

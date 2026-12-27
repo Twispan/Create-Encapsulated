@@ -75,6 +75,7 @@ public class SlugmaBurnerBlockItem extends BlockItem {
         if (stack.has(ModComponents.POKEMON.get())) return;
 
         Pokemon pokemon = SlugmaBurnerHelperServer.getDefaultSlugma(player);
+        if (pokemon == null) return;
         CompoundTag tag = pokemon.saveToNBT(level.registryAccess(), new CompoundTag());
         stack.set(ModComponents.POKEMON.get(),
                 new StoredPokemon(tag, player.getUUID(), player.getGameProfile().getName()));
