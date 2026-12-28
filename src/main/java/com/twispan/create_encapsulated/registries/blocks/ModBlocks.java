@@ -2,6 +2,7 @@ package com.twispan.create_encapsulated.registries.blocks;
 
 import com.twispan.create_encapsulated.CreateEncapsulated;
 import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
+import com.twispan.create_encapsulated.block.morpeko_wheel.MorpekoWheelBlock;
 import com.twispan.create_encapsulated.block.slugma_burner.SlugmaBurnerBlock;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -27,6 +28,13 @@ public class ModBlocks {
                             .sound(SoundType.METAL)
                             .destroyTime(3.0F)
                             .lightLevel(DynamoPodiumBlock::getLight)
+            ));
+
+    public static DeferredBlock<Block> MORPEKO_WHEEL =
+            BLOCKS.register("morpeko_wheel", () -> new MorpekoWheelBlock(
+                    BlockBehaviour.Properties.of()
+                            .sound(SoundType.METAL)
+                            .destroyTime(2.0F)
             ));
 
     // ==================================

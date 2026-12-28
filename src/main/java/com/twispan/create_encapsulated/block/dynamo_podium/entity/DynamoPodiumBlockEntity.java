@@ -90,14 +90,8 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
     public DynamoPodiumBlockEntity (BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
         blockState = new BlockPokemonState();
-        bodyAnimation = LerpedFloat.linear();
         bodyAngle = LerpedFloat.angular();
         bodyAngle.startWithValue((AngleHelper.horizontalAngle(state.getOptionalValue(DynamoPodiumBlock.FACING)
-                .orElse(Direction.SOUTH)) + 180) % 360);
-
-        headAnimation = LerpedFloat.linear();
-        headAngle = LerpedFloat.angular();
-        headAngle.startWithValue((AngleHelper.horizontalAngle(state.getOptionalValue(DynamoPodiumBlock.FACING)
                 .orElse(Direction.SOUTH)) + 180) % 360);
     }
 
