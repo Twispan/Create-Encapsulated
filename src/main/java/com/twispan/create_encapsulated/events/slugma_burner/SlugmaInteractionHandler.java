@@ -118,8 +118,8 @@ public class SlugmaInteractionHandler {
     @SubscribeEvent
     public static void register(RegisterPayloadHandlersEvent event) {
         event.registrar("1").playToServer(
-                RetrieveSlugmaPayload.TYPE,
-                RetrieveSlugmaPayload.STREAM_CODEC,
+                HandleSlugma.TYPE,
+                HandleSlugma.STREAM_CODEC,
                 ((payload, context) ->
                         SlugmaInteractionHandler.handleHotkey(
                                 (ServerPlayer) context.player(), payload.pos(), payload.slot())));
@@ -273,14 +273,14 @@ public class SlugmaInteractionHandler {
         pokemon.exchangeMark(mark, true);
     }
 
-    public record RetrieveSlugmaPayload(BlockPos pos, int slot) implements CustomPacketPayload {
-        public static final Type<RetrieveSlugmaPayload> TYPE = new Type<>(
+    public record HandleSlugma(BlockPos pos, int slot) implements CustomPacketPayload {
+        public static final Type<HandleSlugma> TYPE = new Type<>(
                 ResourceLocation.fromNamespaceAndPath(CreateEncapsulated.MODID, "retrieve_slugma"));
 
-        public static final StreamCodec<ByteBuf, RetrieveSlugmaPayload> STREAM_CODEC = StreamCodec.composite(
-                BlockPos.STREAM_CODEC, RetrieveSlugmaPayload::pos,
-                ByteBufCodecs.INT, RetrieveSlugmaPayload::slot,
-                RetrieveSlugmaPayload::new);
+        public static final StreamCodec<ByteBuf, HandleSlugma> STREAM_CODEC = StreamCodec.composite(
+                BlockPos.STREAM_CODEC, HandleSlugma::pos,
+                ByteBufCodecs.INT, HandleSlugma::slot,
+                HandleSlugma::new);
 
         @Override
         public @NotNull Type<? extends CustomPacketPayload> type() { return TYPE; }
