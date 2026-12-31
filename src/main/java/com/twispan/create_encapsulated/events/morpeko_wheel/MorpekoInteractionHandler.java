@@ -89,7 +89,7 @@ public class MorpekoInteractionHandler {
 
         wheel.stopGenerating();
 
-        Vec3 spawnPos = Vec3.atBottomCenterOf(pos).add(0, 0, 0); // to change
+        Vec3 spawnPos = Vec3.atBottomCenterOf(pos).add(0, 0.13, 0);
         float yaw = wheel.getBodyAngle().getValue();
         PokemonEntity entity = pokemon.sendOut(level, spawnPos, null, e -> {
             e.setPos(spawnPos.x, spawnPos.y, spawnPos.z);
@@ -127,7 +127,7 @@ public class MorpekoInteractionHandler {
             return;
         }
 
-        Vec3 effectPos = Vec3.atBottomCenterOf(pos).add(0, 0.15, 0);
+        Vec3 effectPos = Vec3.atBottomCenterOf(pos).add(0, 0.13, 0);
 
         final boolean[] placed = { false };
 

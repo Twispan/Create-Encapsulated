@@ -21,7 +21,7 @@ import java.util.Set;
 
 public class MorpekoWheelHelperClient {
     public static void drawPokemon(Level level, Species species, Set<String> aspects, String pose,
-                                   PoseStack ms, PosableState state, MultiBufferSource bufferSource,
+                                   PoseStack ms, float animSpeed, PosableState state, MultiBufferSource bufferSource,
                                    float headYaw, float bodyYaw, float partialTicks, int packedLight) {
         ResourceLocation id = species.getResourceIdentifier();
 
@@ -30,7 +30,7 @@ public class MorpekoWheelHelperClient {
         float animationTicks = level.getGameTime() + partialTicks;
 
         if (state instanceof BlockPokemonState blockPokemonState) {
-            blockPokemonState.advanceScaled(level);
+            blockPokemonState.advanceScaled(level, animSpeed);
             animationTicks = blockPokemonState.totalPartialTicks;
         } else {
             state.updatePartialTicks(partialTicks);

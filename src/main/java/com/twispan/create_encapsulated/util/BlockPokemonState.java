@@ -60,6 +60,27 @@ public class BlockPokemonState extends PosableState {
         setCurrentPartialTicks(partial - whole);
     }
 
+    public void advanceScaled(Level level, float speed) {
+        long now = Util.getNanos();
+        if (lastNanos < 0) { lastNanos = now; return; }
+        float dt = (now - lastNanos) / 1.0E9f;
+        lastNanos = now;
+        if (dt > 0.25f) return;
+
+        boolean inPonder = level instanceof PonderLevel;
+        TickRateManager trm = level.tickRateManager();
+        if (!inPonder && (Minecraft.getInstance().isPaused() || !trm.runsNormally())) return; // pause or /tick freeze
+
+        float rate = inPonder ? 20f :
+                ClientTickState.sprinting ? EffectiveTickRate.get(level) : trm.tickrate();
+        float delta = dt * rate * speed;
+        totalPartialTicks += delta;
+        float partial = getCurrentPartialTicks() + delta;
+        int whole = (int) partial;
+        setAge(getAge() + whole);
+        setCurrentPartialTicks(partial - whole);
+    }
+
     @Override
     public @NotNull SchedulingTracker getSchedulingTracker() {
         return schedulingTracker;

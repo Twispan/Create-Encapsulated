@@ -301,7 +301,7 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
         int remainingTicks = getRemainingTicks();
         if (remainingTicks > 0 && su < stressGenerated) return false;
         if (su > stressGenerated) remainingTicks = 0;
-        if (ticks - maxTicks > remainingTicks) return false;
+        if (ticks > maxTicks - remainingTicks) return false;
         if (simulate) return true;
 
         stressGenerated = su;

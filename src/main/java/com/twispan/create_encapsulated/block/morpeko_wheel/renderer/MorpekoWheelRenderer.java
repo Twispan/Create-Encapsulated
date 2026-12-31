@@ -2,9 +2,7 @@ package com.twispan.create_encapsulated.block.morpeko_wheel.renderer;
 
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.simibubi.create.content.kinetics.base.IRotate;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
-import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.twispan.create_encapsulated.block.morpeko_wheel.MorpekoWheelBlock;
 import com.twispan.create_encapsulated.block.morpeko_wheel.entity.MorpekoWheelBlockEntity;
 import com.twispan.create_encapsulated.client.morpeko_wheel.MorpekoWheelPartials;
@@ -18,7 +16,6 @@ import net.createmod.catnip.render.SuperByteBuffer;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -57,16 +54,23 @@ public class MorpekoWheelRenderer extends KineticBlockEntityRenderer<MorpekoWhee
         float headAngle = be.getHeadAngle().getValue(partialTicks);
         float bodyAngle = be.getBodyAngle().getValue(partialTicks);
 
+        float animSpeed = 1f;
+        if (state == MorpekoWheelBlock.MorpekoWheelState.RUNNING) {
+            float rpm = Math.abs(be.getSpeed());
+            animSpeed = rpm >= 48 ? 5f : rpm >= 32 ? 2.5f : 1.25f;
+        }
+
         ms.pushPose();
-        ms.translate(0.5, 0.12, 0.5);
-        renderShared(ms, null, buffer, be.getLevel(), state,
-                pokemon, be.bps, bodyAngle, headAngle, partialTicks);
+        ms.translate(0.5, 0.13, 0.5);
+        renderShared(ms, null, buffer, be.getLevel(), state, pokemon,
+                animSpeed, be.bps, bodyAngle, headAngle, partialTicks, be);
         ms.popPose();
     }
 
     public static void renderShared(PoseStack ms, @Nullable PoseStack mt, MultiBufferSource bufferSource, Level level,
-                                    MorpekoWheelBlock.MorpekoWheelState state, Pokemon pokemon,
-                                    BlockPokemonState bps, float bodyYaw, float headYaw, float partialTicks) {
+                                    MorpekoWheelBlock.MorpekoWheelState state, Pokemon pokemon, float animSpeed,
+                                    BlockPokemonState bps, float bodyYaw, float headYaw, float partialTicks,
+                                    MorpekoWheelBlockEntity be) {
         String pose = switch (state) {
             case EMPTY, IDLE -> "idle";
             case RUNNING -> "running";
@@ -74,6 +78,9 @@ public class MorpekoWheelRenderer extends KineticBlockEntityRenderer<MorpekoWhee
 
         Set<String> aspects = new HashSet<>(pokemon.getAspects());
         aspects.add("wheel");
+        if (state == MorpekoWheelBlock.MorpekoWheelState.IDLE || be.getRemainingTicks() <= 600) {
+            aspects.add("hangry-mode");
+        }
 
         ms.pushPose();
         if (mt != null) {
@@ -81,8 +88,8 @@ public class MorpekoWheelRenderer extends KineticBlockEntityRenderer<MorpekoWhee
             ms.last().normal().mul(mt.last().normal());
         }
 
-        MorpekoWheelHelperClient.drawPokemon(level, pokemon.getSpecies(), aspects, pose, ms, bps,
-                bufferSource, headYaw, bodyYaw, partialTicks, LightTexture.FULL_BRIGHT);
+        MorpekoWheelHelperClient.drawPokemon(level, pokemon.getSpecies(), aspects, pose, ms, animSpeed,
+                bps, bufferSource, headYaw, bodyYaw, partialTicks, LightTexture.FULL_BRIGHT);
         ms.popPose();
     }
 }
