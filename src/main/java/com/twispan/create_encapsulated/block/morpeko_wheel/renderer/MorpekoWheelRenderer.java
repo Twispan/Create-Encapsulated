@@ -10,6 +10,8 @@ import com.twispan.create_encapsulated.block.morpeko_wheel.entity.MorpekoWheelBl
 import com.twispan.create_encapsulated.client.morpeko_wheel.MorpekoWheelPartials;
 import com.twispan.create_encapsulated.util.BlockPokemonState;
 import com.twispan.create_encapsulated.util.morpeko_wheel.MorpekoWheelHelperClient;
+import dev.engine_room.flywheel.api.visualization.VisualizationManager;
+import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.math.AngleHelper;
 import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
@@ -38,7 +40,14 @@ public class MorpekoWheelRenderer extends KineticBlockEntityRenderer<MorpekoWhee
 
     @Override
     protected void renderSafe(MorpekoWheelBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
-        super.renderSafe(be, partialTicks, ms, buffer, light, overlay);
+        if (!VisualizationManager.supportsVisualization(be.getLevel())) {
+            BlockState state = be.getBlockState();
+            float degrees = (AnimationTickHolder.getRenderTime(be.getLevel()) * be.getSpeed() * 3f / 10) % 360;
+
+            kineticRotationTransform(getRotatedModel(be, state), be,
+                    getRotationAxisOf(be), AngleHelper.rad(degrees), light)
+                    .renderInto(ms, buffer.getBuffer(getRenderType(be, state)));
+        }
         MorpekoWheelBlock.MorpekoWheelState state = be.getStateFromBlock();
         if (state == MorpekoWheelBlock.MorpekoWheelState.EMPTY) return;
 
@@ -49,7 +58,7 @@ public class MorpekoWheelRenderer extends KineticBlockEntityRenderer<MorpekoWhee
         float bodyAngle = be.getBodyAngle().getValue(partialTicks);
 
         ms.pushPose();
-        ms.translate(0, 0, 0); // to change
+        ms.translate(0.5, 0.12, 0.5);
         renderShared(ms, null, buffer, be.getLevel(), state,
                 pokemon, be.bps, bodyAngle, headAngle, partialTicks);
         ms.popPose();

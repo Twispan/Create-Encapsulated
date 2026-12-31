@@ -1,5 +1,6 @@
 {
   "head": "head",
+  "rootBone": "morpeko",
   "portraitScale": 1.3,
   "portraitTranslation": [-0.7, 2.1, 0],
   "profileScale": 0.45,
@@ -18,8 +19,7 @@
         "q.bedrock('morpeko_wheel', 'ground_idle')"
       ],
       "quirks": [
-        "q.bedrock_quirk('morpeko_wheel', 'blink')",
-        "q.bedrock_quirk('morpeko_wheel', 'look_quirk')"
+        "q.bedrock_quirk('morpeko_wheel', 'blink')"
       ]
     },
     "running": {

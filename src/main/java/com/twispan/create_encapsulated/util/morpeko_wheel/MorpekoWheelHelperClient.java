@@ -14,6 +14,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 
 import java.util.Set;
@@ -55,8 +56,10 @@ public class MorpekoWheelHelperClient {
             state.setPose(poseDef.getPoseName());
         }
 
+        float netHeadYaw = Mth.wrapDegrees(bodyYaw - headYaw);
+
         model.applyAnimations(null, state, 0F, 0F,
-                animationTicks, headYaw, 0F);
+                animationTicks, netHeadYaw, 0F);
 
         RenderSystem.applyModelViewMatrix();
 
@@ -76,9 +79,8 @@ public class MorpekoWheelHelperClient {
     }
 
     private static void applyPokeTransForm(PoseStack ms, float bodyYaw) {
-        ms.scale(1.5f, 1.5f, 1.5f);
-        ms.scale(0.5f, 0.5f, 0.5f);
+        ms.scale(0.35f, 0.35f, 0.35f);
         ms.mulPose(Axis.XP.rotationDegrees(180.0f));
-        ms.mulPose(Axis.YP.rotationDegrees(bodyYaw));
+        ms.mulPose(Axis.YP.rotationDegrees(180.0f - bodyYaw));
     }
 }

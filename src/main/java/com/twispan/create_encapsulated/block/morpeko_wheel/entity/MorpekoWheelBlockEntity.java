@@ -153,17 +153,29 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
             syncWheelState();
         }
         if (level != null && level.isClientSide) {
-            tickHeadAnim();
+            tickBodyAnim();
         }
         super.tick();
     }
 
-    private void tickHeadAnim() {
-        if (getStateFromBlock() == MorpekoWheelBlock.MorpekoWheelState.EMPTY) return;
-        if (getStateFromBlock() == MorpekoWheelBlock.MorpekoWheelState.RUNNING) return;
+    private void tickBodyAnim() {
+        MorpekoWheelBlock.MorpekoWheelState state = getStateFromBlock();
+        if (state == MorpekoWheelBlock.MorpekoWheelState.EMPTY) return;
+        boolean running = state == MorpekoWheelBlock.MorpekoWheelState.RUNNING && getSpeed() != 0;
 
-        headAngle.chase(lookAtTarget(headAngle), 0.25f, LerpedFloat.Chaser.exp(15));
+        headAngle.chase(running ? runTarget(headAngle) : lookAtTarget(headAngle), 0.25f,
+                LerpedFloat.Chaser.exp(15));
         headAngle.tickChaser();
+        bodyAngle.chase(running ? runTarget(bodyAngle) : lookAtTarget(bodyAngle), 0.25f,
+                LerpedFloat.Chaser.exp(15));
+        bodyAngle.tickChaser();
+    }
+
+    private float runTarget(LerpedFloat angle) {
+        Direction facing = getBlockState().getValue(MorpekoWheelBlock.FACING);
+        float target = facing.getAxis() == Direction.Axis.X ? 180 : 90;
+        if (getSpeed() < 0) target += 180;
+        return angle.getValue() + AngleHelper.getShortestAngleDiff(angle.getValue(), target);
     }
 
     private static final double LOOK_RANGE = 10.0; // Look range in blocks
@@ -174,7 +186,7 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
                 .getOptionalValue(MorpekoWheelBlock.FACING)
                 .orElse(Direction.SOUTH);
 
-        float front = AngleHelper.horizontalAngle(facing.getOpposite()) + 180;
+        float front = AngleHelper.horizontalAngle(facing.getOpposite());
         float target = front;
 
         LocalPlayer player = Minecraft.getInstance().player;
@@ -223,6 +235,7 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
         boostTicks = tag.getInt("boost_ticks");
         boostEnd = tag.getLong("boost_end");
         stressGenerated = tag.getFloat("stress");
+        rpmGenerated = tag.getFloat("rpm");
     }
 
     @Override
@@ -239,6 +252,7 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
         tag.putInt("boost_ticks", boostTicks);
         tag.putLong("boost_end", boostEnd);
         tag.putFloat("stress", stressGenerated);
+        tag.putFloat("rpm", rpmGenerated);
     }
 
     public boolean tryFeedBerry(ItemStack stack, boolean simulate) {

@@ -5,6 +5,7 @@ import com.twispan.create_encapsulated.CreateEncapsulated;
 import com.twispan.create_encapsulated.block.dynamo_podium.renderer.DynamoPodiumRenderer;
 import com.twispan.create_encapsulated.block.morpeko_wheel.MorpekoWheelBlock;
 import com.twispan.create_encapsulated.block.morpeko_wheel.renderer.MorpekoWheelRenderer;
+import com.twispan.create_encapsulated.block.morpeko_wheel.visual.MorpekoWheelVisual;
 import com.twispan.create_encapsulated.block.slugma_burner.renderer.SlugmaBurnerRenderer;
 import com.twispan.create_encapsulated.client.dynamo_podium.DynamoPodiumPartials;
 import com.twispan.create_encapsulated.client.morpeko_wheel.MorpekoWheelPartials;
@@ -75,8 +76,7 @@ public class ModClientEvents {
                             Direction back = be.getBlockState().getValue(MorpekoWheelBlock.FACING).getOpposite();
                             Direction from = back.getAxisDirection() == Direction.AxisDirection.POSITIVE
                                     ? Direction.SOUTH : Direction.NORTH;
-                            return new SingleAxisRotatingVisual<>(ctx, be, pt, from,
-                                    Models.partial(MorpekoWheelPartials.MORPEKO_WHEEL));
+                            return new MorpekoWheelVisual(ctx, be, pt, from);
                         })
                         .skipVanillaRender(be -> false)
                         .apply();

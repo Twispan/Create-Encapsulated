@@ -1,15 +1,26 @@
 package com.twispan.create_encapsulated.block.morpeko_wheel;
 
+import com.cobblemon.mod.common.item.berry.BerryItem;
+import com.cobblemon.mod.common.item.interactive.CandyItem;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
+import com.twispan.create_encapsulated.CreateEncapsulated;
 import com.twispan.create_encapsulated.block.morpeko_wheel.entity.MorpekoWheelBlockEntity;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
 import net.createmod.catnip.lang.Lang;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
@@ -20,6 +31,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.NotNull;
@@ -101,6 +113,46 @@ public class MorpekoWheelBlock extends KineticBlock implements IBE<MorpekoWheelB
         return state.hasProperty(MorpekoWheelBlock.STATE) ?
                 state.getValue(MorpekoWheelBlock.STATE) :
                 MorpekoWheelBlock.MorpekoWheelState.EMPTY;
+    }
+
+    @Override
+    protected @NotNull ItemInteractionResult useItemOn(@NotNull ItemStack stack, @NotNull BlockState state,
+                                                       @NotNull Level level, @NotNull BlockPos pos,
+                                                       @NotNull Player player, @NotNull InteractionHand hand,
+                                                       @NotNull BlockHitResult hitResult) {
+        if (stack.getItem() instanceof CandyItem) {
+            if (level.isClientSide) return ItemInteractionResult.SUCCESS;
+
+            boolean fed = player instanceof ServerPlayer serverPlayer
+                    && level.getBlockEntity(pos) instanceof MorpekoWheelBlockEntity wheel
+                    && wheel.tryFeedXPCandy(serverPlayer, stack);
+
+            return fed ? ItemInteractionResult.SUCCESS : ItemInteractionResult.FAIL;
+        }
+        if (!(stack.getItem() instanceof BerryItem)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (level.isClientSide)
+            return ItemInteractionResult.SUCCESS;
+
+        InteractionResultHolder<ItemStack> res = tryUseItem(level, pos, stack, false);
+        if (res.getResult() == InteractionResult.FAIL)
+            return ItemInteractionResult.FAIL;
+
+        if (!player.isCreative()) stack.shrink(1);
+        return ItemInteractionResult.SUCCESS;
+    }
+
+    public static InteractionResultHolder<ItemStack> tryUseItem(Level level, BlockPos pos,
+                                                                ItemStack stack, boolean simulate) {
+        if (!(level.getBlockEntity(pos) instanceof MorpekoWheelBlockEntity wheel))
+            return InteractionResultHolder.fail(ItemStack.EMPTY);
+        if (!wheel.tryFeedBerry(stack, simulate))
+            return InteractionResultHolder.fail(ItemStack.EMPTY);
+
+        ItemStack remainder = stack.copy();
+        remainder.shrink(1);
+        return InteractionResultHolder.success(remainder);
     }
 
     @Override

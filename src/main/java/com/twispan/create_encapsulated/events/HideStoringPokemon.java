@@ -4,6 +4,7 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.twispan.create_encapsulated.CreateEncapsulated;
 import com.twispan.create_encapsulated.util.dynamo_podium.DynamoPodiumHelperServer;
+import com.twispan.create_encapsulated.util.morpeko_wheel.MorpekoWheelHelperServer;
 import com.twispan.create_encapsulated.util.slugma_burner.SlugmaBurnerHelperServer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -17,7 +18,9 @@ public class HideStoringPokemon {
 
     private static boolean isStorageSpecies(PokemonEntity p) {
         Pokemon mon = p.getPokemon();
-        return SlugmaBurnerHelperServer.isSlugma(mon) || DynamoPodiumHelperServer.isValidMon(mon);
+        return SlugmaBurnerHelperServer.isSlugma(mon)
+                || DynamoPodiumHelperServer.isValidMon(mon)
+                || MorpekoWheelHelperServer.isMorpeko(mon);
     }
 
     private static boolean isStoring(PokemonEntity p) {

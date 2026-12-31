@@ -8,10 +8,13 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.twispan.create_encapsulated.CreateEncapsulated;
 import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
+import com.twispan.create_encapsulated.block.morpeko_wheel.MorpekoWheelBlock;
 import com.twispan.create_encapsulated.block.slugma_burner.SlugmaBurnerBlock;
 import com.twispan.create_encapsulated.events.dynamo_podium.DynamoMonInteractionHandler;
+import com.twispan.create_encapsulated.events.morpeko_wheel.MorpekoInteractionHandler;
 import com.twispan.create_encapsulated.events.slugma_burner.SlugmaInteractionHandler;
 import com.twispan.create_encapsulated.util.dynamo_podium.DynamoPodiumHelperServer;
+import com.twispan.create_encapsulated.util.morpeko_wheel.MorpekoWheelHelperServer;
 import com.twispan.create_encapsulated.util.slugma_burner.SlugmaBurnerHelperServer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -56,13 +59,16 @@ public class SendOutHotkeyOverride {
         boolean slugmaBurner = state.getBlock() instanceof SlugmaBurnerBlock;
         boolean emptyBurner = AllBlocks.BLAZE_BURNER.has(state);
         boolean podium = state.getBlock() instanceof DynamoPodiumBlock;
-        if (!slugmaBurner && !emptyBurner && !podium) return;
+        boolean wheel = state.getBlock() instanceof MorpekoWheelBlock;
+        if (!slugmaBurner && !emptyBurner && !podium && !wheel) return;
 
         int slot = CobblemonClient.INSTANCE.getStorage().getSelectedSlot();
         if (podium) {
             PacketDistributor.sendToServer(new DynamoMonInteractionHandler.HandlePodiumMon(pos, slot));
+        } else if (wheel) {
+            PacketDistributor.sendToServer(new MorpekoInteractionHandler.HandleMorpeko(pos, slot));
         } else {
-            PacketDistributor.sendToServer(new SlugmaInteractionHandler.RetrieveSlugmaPayload(pos, slot));
+            PacketDistributor.sendToServer(new SlugmaInteractionHandler.HandleSlugma(pos, slot));
         }
 
         Pokemon selected = CobblemonClient.INSTANCE.getStorage().getParty().get(slot);
@@ -72,6 +78,9 @@ public class SendOutHotkeyOverride {
         } else if (emptyBurner) {
             suppressRelease = state.getValue(BlazeBurnerBlock.HEAT_LEVEL) == BlazeBurnerBlock.HeatLevel.NONE
                     && selected != null && SlugmaBurnerHelperServer.isSlugma(selected);
+        } else if (wheel) {
+            suppressRelease = MorpekoWheelBlock.getStateOf(state) != MorpekoWheelBlock.MorpekoWheelState.EMPTY
+                    || (selected != null && MorpekoWheelHelperServer.isMorpeko(selected));
         } else {
             suppressRelease = DynamoPodiumBlock.getStateOf(state) != DynamoPodiumBlock.DynamoPodiumState.EMPTY
                     || (selected != null && DynamoPodiumHelperServer.isValidMon(selected));
