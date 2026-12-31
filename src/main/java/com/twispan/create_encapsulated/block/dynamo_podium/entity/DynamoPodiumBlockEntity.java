@@ -53,11 +53,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
 
     public BlockPokemonState blockState;
 
-    protected LerpedFloat bodyAnimation;
     protected LerpedFloat bodyAngle;
-
-    protected LerpedFloat headAnimation;
-    protected LerpedFloat headAngle;
 
     private Set<String> renderAspects = new HashSet<>();
 
