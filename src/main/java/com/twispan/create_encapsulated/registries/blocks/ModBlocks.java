@@ -35,6 +35,7 @@ public class ModBlocks {
                     BlockBehaviour.Properties.of()
                             .sound(SoundType.METAL)
                             .destroyTime(2.0F)
+                            .noOcclusion()
             ));
 
     // ==================================

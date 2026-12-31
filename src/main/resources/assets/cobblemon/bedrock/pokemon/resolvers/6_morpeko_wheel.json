@@ -1,0 +1,10 @@
+{
+  "species": "cobblemon:morpeko",
+  "order": 10,
+  "variations": [
+    {
+      "aspects": ["wheel"],
+      "poser": "cobblemon:morpeko_wheel"
+    }
+  ]
+}

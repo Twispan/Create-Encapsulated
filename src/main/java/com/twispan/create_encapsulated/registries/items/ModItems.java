@@ -6,6 +6,7 @@ import com.twispan.create_encapsulated.block.slugma_burner.item.SlugmaBurnerBloc
 import com.twispan.create_encapsulated.registries.blocks.ModBlocks;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -19,6 +20,8 @@ public class ModItems {
             () -> new SlugmaBurnerBlockItem((SlugmaBurnerBlock) ModBlocks.SLUGMA_BURNER.get(), new Item.Properties()));
     public static final DeferredItem<BlockItem> DYNAMO_PODIUM = ITEMS.register("dynamo_podium",
             () -> new BlockItem(ModBlocks.DYNAMO_PODIUM.get(), new Item.Properties()));
+    public static final DeferredItem<BlockItem> MORPEKO_WHEEL = ITEMS.register("morpeko_wheel",
+            () -> new BlockItem(ModBlocks.MORPEKO_WHEEL.get(), new Item.Properties()));
 
     public static final DeferredItem<Item> MODLOGO = ITEMS.register("create_encapsulated_logo",
             () -> new Item(new Item.Properties()));

@@ -20,8 +20,7 @@
         "q.look('head')"
       ],
       "quirks": [
-        "q.bedrock_quirk('pikachu_podium', 'blink')",
-        "q.bedrock_quirk('pikachu_podium', 'look_quirk')"
+        "q.bedrock_quirk('pikachu_podium', 'blink')"
       ]
     },
     "super_charged": {

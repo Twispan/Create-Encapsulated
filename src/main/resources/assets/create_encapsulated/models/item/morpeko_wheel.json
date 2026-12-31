@@ -1,0 +1,14 @@
+{
+	"parent": "minecraft:block/block",
+	"loader": "neoforge:obj",
+	"model": "create_encapsulated:models/item/morpeko_wheel/morpeko_wheel.obj",
+	"flip_v": true,
+	"textures": {
+		"0": "create_encapsulated:block/morpeko_wheel",
+		"particle": "create_encapsulated:block/morpeko_wheel"
+	},
+	"render_type": "minecraft:cutout",
+	"transform": {
+		"translation": [0.5, 0, 0.5]
+	}
+}

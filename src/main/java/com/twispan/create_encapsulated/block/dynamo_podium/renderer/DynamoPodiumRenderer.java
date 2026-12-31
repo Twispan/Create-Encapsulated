@@ -8,6 +8,7 @@ import com.twispan.create_encapsulated.block.dynamo_podium.entity.DynamoPodiumBl
 import com.twispan.create_encapsulated.client.dynamo_podium.DynamoPodiumPartials;
 import com.twispan.create_encapsulated.util.BlockPokemonState;
 import com.twispan.create_encapsulated.util.dynamo_podium.DynamoPodiumHelperClient;
+import net.createmod.catnip.math.AngleHelper;
 import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
 import net.minecraft.client.renderer.LightTexture;

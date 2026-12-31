@@ -3,8 +3,11 @@ package com.twispan.create_encapsulated.events;
 import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
 import com.twispan.create_encapsulated.CreateEncapsulated;
 import com.twispan.create_encapsulated.block.dynamo_podium.renderer.DynamoPodiumRenderer;
+import com.twispan.create_encapsulated.block.morpeko_wheel.MorpekoWheelBlock;
+import com.twispan.create_encapsulated.block.morpeko_wheel.renderer.MorpekoWheelRenderer;
 import com.twispan.create_encapsulated.block.slugma_burner.renderer.SlugmaBurnerRenderer;
 import com.twispan.create_encapsulated.client.dynamo_podium.DynamoPodiumPartials;
+import com.twispan.create_encapsulated.client.morpeko_wheel.MorpekoWheelPartials;
 import com.twispan.create_encapsulated.components.StoredPokemon;
 import com.twispan.create_encapsulated.extras.lin.LinOverlay;
 import com.twispan.create_encapsulated.registries.ModComponents;
@@ -12,10 +15,12 @@ import com.twispan.create_encapsulated.registries.ModParticles;
 import com.twispan.create_encapsulated.registries.ModPonders;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
 import com.twispan.create_encapsulated.registries.items.ModItems;
+import dev.engine_room.flywheel.lib.model.Models;
 import dev.engine_room.flywheel.lib.visualization.SimpleBlockEntityVisualizer;
 import net.createmod.ponder.foundation.PonderIndex;
 import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -35,6 +40,8 @@ public class ModClientEvents {
                 SlugmaBurnerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DYNAMO_PODIUM.get(),
                 DynamoPodiumRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.MORPEKO_WHEEL.get(),
+                MorpekoWheelRenderer::new);
     }
 
     @SubscribeEvent
@@ -61,6 +68,16 @@ public class ModClientEvents {
                         }));
                 SimpleBlockEntityVisualizer.builder(ModBlockEntities.DYNAMO_PODIUM.get())
                         .factory(SingleAxisRotatingVisual.of(DynamoPodiumPartials.PODIUM_SHAFT))
+                        .skipVanillaRender(be -> false)
+                        .apply();
+                SimpleBlockEntityVisualizer.builder(ModBlockEntities.MORPEKO_WHEEL.get())
+                        .factory((ctx, be, pt) -> {
+                            Direction back = be.getBlockState().getValue(MorpekoWheelBlock.FACING).getOpposite();
+                            Direction from = back.getAxisDirection() == Direction.AxisDirection.POSITIVE
+                                    ? Direction.SOUTH : Direction.NORTH;
+                            return new SingleAxisRotatingVisual<>(ctx, be, pt, from,
+                                    Models.partial(MorpekoWheelPartials.MORPEKO_WHEEL));
+                        })
                         .skipVanillaRender(be -> false)
                         .apply();
 

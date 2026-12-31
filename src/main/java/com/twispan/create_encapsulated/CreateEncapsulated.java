@@ -7,6 +7,7 @@ import com.simibubi.create.api.contraption.storage.item.MountedItemStorageType;
 import com.twispan.create_encapsulated.advancements.ModHooks;
 import com.twispan.create_encapsulated.client.ModFluidSetup;
 import com.twispan.create_encapsulated.client.dynamo_podium.DynamoPodiumPartials;
+import com.twispan.create_encapsulated.client.morpeko_wheel.MorpekoWheelPartials;
 import com.twispan.create_encapsulated.client.slugma_burner.SlugmaPartialModels;
 import com.twispan.create_encapsulated.client.slugma_burner.SlugmaSpriteShifts;
 import com.twispan.create_encapsulated.extras.lin.StupidApple;
@@ -118,6 +119,7 @@ public class CreateEncapsulated {
             SlugmaPartialModels.init();
             SlugmaSpriteShifts.init();
             DynamoPodiumPartials.init();
+            MorpekoWheelPartials.init();
         }
     }
 

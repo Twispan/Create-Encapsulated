@@ -1,0 +1,32 @@
+{
+  "head": "head",
+  "portraitScale": 1.3,
+  "portraitTranslation": [-0.7, 2.1, 0],
+  "profileScale": 0.45,
+  "profileTranslation": [-0.1, 1.0, 0],
+  "animations": {
+    "ground_idle": "q.bedrock('morpeko_wheel', 'ground_idle')",
+    "cry": "q.bedrock('morpeko_wheel', 'cry')",
+    "run": "q.bedrock('morpeko_wheel', 'run')"
+  },
+  "poses": {
+    "idle": {
+      "poseTypes": ["STAND", "NONE", "PORTRAIT", "PROFILE"],
+      "isBattle": false,
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('morpeko_wheel', 'ground_idle')"
+      ],
+      "quirks": [
+        "q.bedrock_quirk('morpeko_wheel', 'blink')",
+        "q.bedrock_quirk('morpeko_wheel', 'look_quirk')"
+      ]
+    },
+    "running": {
+      "poseTypes": ["WALK"],
+      "isBattle": false,
+      "animations": ["q.bedrock('morpeko_wheel', 'run')"],
+      "quirks": ["q.bedrock_quirk('morpeko_wheel', 'blink')"]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "facing=north,wheel_state=empty,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall"
+    },
+    "facing=east,wheel_state=empty,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall",
+      "y": 90
+    },
+    "facing=south,wheel_state=empty,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall",
+      "y": 180
+    },
+    "facing=west,wheel_state=empty,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall",
+      "y": 270
+    },
+    "facing=north,wheel_state=empty,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground"
+    },
+    "facing=east,wheel_state=empty,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground",
+      "y": 90
+    },
+    "facing=south,wheel_state=empty,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground",
+      "y": 180
+    },
+    "facing=west,wheel_state=empty,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground",
+      "y": 270
+    },
+    "facing=north,wheel_state=idle,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall"
+    },
+    "facing=east,wheel_state=idle,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall",
+      "y": 90
+    },
+    "facing=south,wheel_state=idle,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall",
+      "y": 180
+    },
+    "facing=west,wheel_state=idle,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall",
+      "y": 270
+    },
+    "facing=north,wheel_state=idle,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground"
+    },
+    "facing=east,wheel_state=idle,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground",
+      "y": 90
+    },
+    "facing=south,wheel_state=idle,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground",
+      "y": 180
+    },
+    "facing=west,wheel_state=idle,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground",
+      "y": 270
+    },
+    "facing=north,wheel_state=running,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall"
+    },
+    "facing=east,wheel_state=running,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall",
+      "y": 90
+    },
+    "facing=south,wheel_state=running,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall",
+      "y": 180
+    },
+    "facing=west,wheel_state=running,grounded=false": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_wall",
+      "y": 270
+    },
+    "facing=north,wheel_state=running,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground"
+    },
+    "facing=east,wheel_state=running,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground",
+      "y": 90
+    },
+    "facing=south,wheel_state=running,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground",
+      "y": 180
+    },
+    "facing=west,wheel_state=running,grounded=true": {
+      "model": "create_encapsulated:block/morpeko_wheel/block_ground",
+      "y": 270
+    }
+  }
+}

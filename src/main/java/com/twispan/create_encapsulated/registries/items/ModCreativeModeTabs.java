@@ -78,6 +78,7 @@ public class ModCreativeModeTabs {
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(ModItems.SLUGMA_BURNER);
                         output.accept(ModItems.DYNAMO_PODIUM);
+                        output.accept(ModItems.MORPEKO_WHEEL);
                     }).build()
     );
 

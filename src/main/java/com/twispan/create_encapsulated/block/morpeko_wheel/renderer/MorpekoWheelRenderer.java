@@ -1,0 +1,79 @@
+package com.twispan.create_encapsulated.block.morpeko_wheel.renderer;
+
+import com.cobblemon.mod.common.pokemon.Pokemon;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.simibubi.create.content.kinetics.base.IRotate;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntityRenderer;
+import com.simibubi.create.content.kinetics.base.SingleAxisRotatingVisual;
+import com.twispan.create_encapsulated.block.morpeko_wheel.MorpekoWheelBlock;
+import com.twispan.create_encapsulated.block.morpeko_wheel.entity.MorpekoWheelBlockEntity;
+import com.twispan.create_encapsulated.client.morpeko_wheel.MorpekoWheelPartials;
+import com.twispan.create_encapsulated.util.BlockPokemonState;
+import com.twispan.create_encapsulated.util.morpeko_wheel.MorpekoWheelHelperClient;
+import net.createmod.catnip.math.AngleHelper;
+import net.createmod.catnip.render.CachedBuffers;
+import net.createmod.catnip.render.SuperByteBuffer;
+import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+
+import javax.annotation.Nullable;
+import java.util.HashSet;
+import java.util.Set;
+
+public class MorpekoWheelRenderer extends KineticBlockEntityRenderer<MorpekoWheelBlockEntity> {
+
+    public MorpekoWheelRenderer(BlockEntityRendererProvider.Context context) {
+        super(context);
+    }
+
+    @Override
+    protected SuperByteBuffer getRotatedModel(MorpekoWheelBlockEntity be, BlockState state) {
+        return CachedBuffers.partialFacing(MorpekoWheelPartials.MORPEKO_WHEEL, state,
+                state.getValue(MorpekoWheelBlock.FACING).getOpposite());
+    }
+
+    @Override
+    protected void renderSafe(MorpekoWheelBlockEntity be, float partialTicks, PoseStack ms, MultiBufferSource buffer, int light, int overlay) {
+        super.renderSafe(be, partialTicks, ms, buffer, light, overlay);
+        MorpekoWheelBlock.MorpekoWheelState state = be.getStateFromBlock();
+        if (state == MorpekoWheelBlock.MorpekoWheelState.EMPTY) return;
+
+        Pokemon pokemon = be.getPokemon();
+        if (pokemon == null) return;
+
+        float headAngle = be.getHeadAngle().getValue(partialTicks);
+        float bodyAngle = be.getBodyAngle().getValue(partialTicks);
+
+        ms.pushPose();
+        ms.translate(0, 0, 0); // to change
+        renderShared(ms, null, buffer, be.getLevel(), state,
+                pokemon, be.bps, bodyAngle, headAngle, partialTicks);
+        ms.popPose();
+    }
+
+    public static void renderShared(PoseStack ms, @Nullable PoseStack mt, MultiBufferSource bufferSource, Level level,
+                                    MorpekoWheelBlock.MorpekoWheelState state, Pokemon pokemon,
+                                    BlockPokemonState bps, float bodyYaw, float headYaw, float partialTicks) {
+        String pose = switch (state) {
+            case EMPTY, IDLE -> "idle";
+            case RUNNING -> "running";
+        };
+
+        Set<String> aspects = new HashSet<>(pokemon.getAspects());
+        aspects.add("wheel");
+
+        ms.pushPose();
+        if (mt != null) {
+            ms.last().pose().mul(mt.last().pose());
+            ms.last().normal().mul(mt.last().normal());
+        }
+
+        MorpekoWheelHelperClient.drawPokemon(level, pokemon.getSpecies(), aspects, pose, ms, bps,
+                bufferSource, headYaw, bodyYaw, partialTicks, LightTexture.FULL_BRIGHT);
+        ms.popPose();
+    }
+}
