@@ -8,6 +8,7 @@ import com.cobblemon.mod.common.item.interactive.CandyItem;
 import com.cobblemon.mod.common.pokeball.PokeBall;
 import com.cobblemon.mod.common.pokemon.Nature;
 import com.cobblemon.mod.common.pokemon.Pokemon;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.utility.CreateLang;
 import com.twispan.create_encapsulated.block.morpeko_wheel.MorpekoWheelBlock;
@@ -35,7 +36,9 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
@@ -60,6 +63,7 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
     private long boostEnd;
     protected float stressGenerated;
     protected float rpmGenerated;
+    protected boolean reversed;
 
     private static final int MIN_MAX_TICKS = 12000; // 10m
     private static final int LV25_MAX_TICKS = 18000; // 15m
@@ -70,11 +74,9 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
     private static final int NEUTRAL_TICKS = 3000; // 2m30s
     private static final int DISLIKED_TICKS = 1500; // 1m15s
 
-    private static final float PREFERRED_SU = 2048f;
-    private static final float NEUTRAL_SU = 1024f;
-    private static final float DISLIKED_SU = 512f;
+    private static final float GENERATED_SU = 512f;
 
-    private static final float PREFERRED_RPM = 48f;
+    private static final float PREFERRED_RPM = 64f;
     private static final float NEUTRAL_RPM = 32f;
     private static final float DISLIKED_RPM = 16f;
 
@@ -131,7 +133,7 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
         return (int) Math.max(0, boostEnd - level.getGameTime());
     }
     @Override
-    public float getGeneratedSpeed() { return getRemainingTicks() > 0 ? rpmGenerated : 0; }
+    public float getGeneratedSpeed() { return getRemainingTicks() > 0 ? (reversed ? -rpmGenerated : rpmGenerated) : 0; }
 
     public void setOwner(UUID ownerUUID, String ownerName) {
         this.ownerUUID = ownerUUID;
@@ -179,7 +181,7 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
     }
 
     private static final double LOOK_RANGE = 10.0; // Look range in blocks
-    private static final float MAX_LOOK_ANGLE = 45f; // Max look angle (so head doesn't snap off)
+    private static final float MAX_LOOK_ANGLE = 75f; // Max look angle (so it doesn't see you behind the wheel)
 
     private float lookAtTarget(LerpedFloat lerpedFloat) {
         Direction facing = getBlockState()
@@ -283,20 +285,18 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
         float pitch;
         if (likes && !dislikes) {
             ticks = PREFERRED_TICKS;
-            su = PREFERRED_SU;
             rpm = PREFERRED_RPM;
             pitch = 1.2f;
         } else if (!likes && dislikes) {
             ticks = DISLIKED_TICKS;
-            su = DISLIKED_SU;
             rpm = DISLIKED_RPM;
             pitch = 0.8f;
         } else {
             ticks = NEUTRAL_TICKS;
-            su = NEUTRAL_SU;
             rpm = NEUTRAL_RPM;
             pitch = 1f;
         }
+        su = GENERATED_SU;
 
         int remainingTicks = getRemainingTicks();
         if (remainingTicks > 0 && su < stressGenerated) return false;
@@ -364,6 +364,13 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
 
     public MorpekoWheelBlock.MorpekoWheelState getStateFromBlock() {
         return MorpekoWheelBlock.getStateOf(getBlockState());
+    }
+
+    public void toggleReversed() {
+        reversed = !reversed;
+        updateGeneratedRotation();
+        setChanged();
+        sendData();
     }
 
     public void returnToOwner() {

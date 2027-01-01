@@ -2,6 +2,7 @@ package com.twispan.create_encapsulated.block.morpeko_wheel;
 
 import com.cobblemon.mod.common.item.berry.BerryItem;
 import com.cobblemon.mod.common.item.interactive.CandyItem;
+import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
 import com.twispan.create_encapsulated.CreateEncapsulated;
@@ -19,6 +20,7 @@ import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -166,5 +168,17 @@ public class MorpekoWheelBlock extends KineticBlock implements IBE<MorpekoWheelB
         @Override
         public @NotNull String getSerializedName() { return Lang.asId(name()); }
 
+    }
+
+    @Override
+    public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+
+        if (!level.isClientSide) {
+            withBlockEntityDo(level, pos, MorpekoWheelBlockEntity::toggleReversed);
+            IWrenchable.playRotateSound(level, pos);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }
