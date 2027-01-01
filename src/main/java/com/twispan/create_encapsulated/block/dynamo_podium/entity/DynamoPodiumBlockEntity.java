@@ -69,14 +69,14 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
 
     private static final float GENERATED_RPM = 16f;
 
-    private static final int MIN_MAX_TICKS = 12000; // 10m
-    private static final int LV25_MAX_TICKS = 18000; // 15m
-    private static final int LV50_MAX_TICKS = 24000; // 20m
-    private static final int MAX_MAX_TICKS = 36000; // 30m
+    private static final int MIN_MAX_TICKS = 6000; // 5m
+    private static final int LV25_MAX_TICKS = 12000; // 10m
+    private static final int LV50_MAX_TICKS = 18000; // 15m
+    private static final int MAX_MAX_TICKS = 24000; // 20m
 
-    private static final int PREFERRED_TICKS = 6000; // 5m
-    private static final int NEUTRAL_TICKS = 3000; // 2m30s
-    private static final int DISLIKED_TICKS = 1500; // 1m15s
+    private static final int PREFERRED_TICKS = 3600; // 3m
+    private static final int NEUTRAL_TICKS = 1800; // 1m30s
+    private static final int DISLIKED_TICKS = 900; // 45s
 
     private static final float PREFERRED_SU = 2048f;
     private static final float NEUTRAL_SU = 1024f;
