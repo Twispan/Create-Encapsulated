@@ -78,9 +78,9 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
     private static final int NEUTRAL_TICKS = 1800; // 1m30s
     private static final int DISLIKED_TICKS = 900; // 45s
 
-    private static final float PREFERRED_SU = 2048f;
-    private static final float NEUTRAL_SU = 1024f;
-    private static final float DISLIKED_SU = 512f;
+    private static final float PREFERRED_SU = 4096f;
+    private static final float NEUTRAL_SU = 2048f;
+    private static final float DISLIKED_SU = 1024f;
 
 
     public DynamoPodiumBlockEntity (BlockEntityType<?> type, BlockPos pos, BlockState state) {
