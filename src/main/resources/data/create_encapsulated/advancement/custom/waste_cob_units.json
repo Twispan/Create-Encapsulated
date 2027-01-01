@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:barrier"
+    },
+    "title": "Recreational Bug Enrichment?",
+    "description": "Fully drain a Charjabug Battery's charge without connecting it to an output",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "parent": "create_encapsulated:custom/maxxed_cob_units",
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": ["minecraft:stone"]
+          }
+        ],
+        "recipe_id": ""
+      }
+    }
+  }
+}
