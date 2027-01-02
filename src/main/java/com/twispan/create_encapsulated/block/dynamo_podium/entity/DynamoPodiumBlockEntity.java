@@ -12,6 +12,7 @@ import com.cobblemon.mod.common.pokemon.Pokemon;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
 import com.simibubi.create.foundation.utility.CreateLang;
+import com.twispan.create_encapsulated.CreateEncapsulated;
 import com.twispan.create_encapsulated.advancements.podium.PodiumHooks;
 import com.twispan.create_encapsulated.block.dynamo_podium.DynamoPodiumBlock;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
@@ -107,9 +108,12 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
     }
 
     public @Nullable Pokemon getPokemon() {
-        if (pokemon == null && level != null && !level.isClientSide) {
-            pokemon = DynamoPodiumHelperServer.getDefaultPokemon(getPlayerByUUID(ownerUUID));
-            setChanged();
+        if (pokemon == null && level != null && !level.isClientSide
+                && !isRemoved() && getStateFromBlock() != DynamoPodiumBlock.DynamoPodiumState.EMPTY)  {
+            level.setBlock(worldPosition,
+                    getBlockState().setValue(DynamoPodiumBlock.STATE, DynamoPodiumBlock.DynamoPodiumState.EMPTY), 3);
+            CreateEncapsulated.LOGGER.error("An error has occurred in getting the Pokémon's data, please report this to the developers of the mod.");
+            stopGenerating();
         }
         return pokemon;
     }
@@ -184,6 +188,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
         boostTicks = tag.getInt("boost_ticks");
         boostEnd = tag.getLong("boost_end");
         stressGenerated = tag.getFloat("stress");
+        reversed = tag.getBoolean("reversed");
     }
 
     @Override
@@ -205,6 +210,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
         tag.putInt("boost_ticks", boostTicks);
         tag.putLong("boost_end", boostEnd);
         tag.putFloat("stress", stressGenerated);
+        tag.putBoolean("reversed", reversed);
     }
 
     public boolean tryFeedBerry(ItemStack stack, boolean simulate) {
@@ -251,14 +257,15 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
         if (su > stressGenerated) remaining = 0;
         if (ticks > maxTicks - remaining) return false;
         if (simulate) return true;
+        if (getTheoreticalSpeed() != 0) reversed = getTheoreticalSpeed() < 0;
 
         stressGenerated = su;
         boostEnd = level.getGameTime() + remaining + ticks;
         playFeedAndCrySounds(p, pitch);
         if (likes && !dislikes) PodiumHooks.onFeed(p.getOwnerPlayer());
 
-        updateGeneratedRotation();
         syncPodiumState();
+        updateGeneratedRotation();
         setChanged();
         sendData();
 
@@ -309,6 +316,7 @@ public class DynamoPodiumBlockEntity extends GeneratingKineticBlockEntity implem
     }
 
     private void syncPodiumState() {
+        if (isRemoved()) return;
         if (level == null || level.isClientSide) return;
         BlockState bs = getBlockState();
         if (DynamoPodiumBlock.getStateOf(bs) == DynamoPodiumBlock.DynamoPodiumState.EMPTY) return;

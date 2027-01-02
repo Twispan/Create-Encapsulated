@@ -8,15 +8,15 @@ import com.cobblemon.mod.common.item.interactive.CandyItem;
 import com.cobblemon.mod.common.pokeball.PokeBall;
 import com.cobblemon.mod.common.pokemon.Nature;
 import com.cobblemon.mod.common.pokemon.Pokemon;
-import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.utility.CreateLang;
+import com.twispan.create_encapsulated.CreateEncapsulated;
 import com.twispan.create_encapsulated.block.morpeko_wheel.MorpekoWheelBlock;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
 import com.twispan.create_encapsulated.util.BerryHelper;
 import com.twispan.create_encapsulated.util.BlockPokemonState;
 import com.twispan.create_encapsulated.util.dynamo_podium.DynamoPodiumHelperServer;
-import com.twispan.create_encapsulated.util.morpeko_wheel.MorpekoWheelHelperServer;
 import net.createmod.catnip.animation.LerpedFloat;
 import net.createmod.catnip.math.AngleHelper;
 import net.minecraft.client.Minecraft;
@@ -36,17 +36,13 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
     public BlockPokemonState bps;
@@ -108,9 +104,12 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
     }
 
     public @Nullable Pokemon getPokemon() {
-        if (pokemon == null && level != null && !level.isClientSide) {
-            pokemon = MorpekoWheelHelperServer.getDefaultMorpeko(getPlayerByUUID(ownerUUID));
-            setChanged();
+        if (pokemon == null && level != null && !level.isClientSide
+                && !isRemoved() && getStateFromBlock() != MorpekoWheelBlock.MorpekoWheelState.EMPTY) {
+            level.setBlock(worldPosition,
+                    getBlockState().setValue(MorpekoWheelBlock.STATE, MorpekoWheelBlock.MorpekoWheelState.EMPTY), 3);
+            CreateEncapsulated.LOGGER.error("An error has occurred in getting the Pokémon's data, please report this to the developers of the mod.");
+            stopGenerating();
         }
         return pokemon;
     }
@@ -238,6 +237,7 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
         boostEnd = tag.getLong("boost_end");
         stressGenerated = tag.getFloat("stress");
         rpmGenerated = tag.getFloat("rpm");
+        reversed = tag.getBoolean("reversed");
     }
 
     @Override
@@ -255,6 +255,7 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
         tag.putLong("boost_end", boostEnd);
         tag.putFloat("stress", stressGenerated);
         tag.putFloat("rpm", rpmGenerated);
+        tag.putBoolean("reversed", reversed);
     }
 
     public boolean tryFeedBerry(ItemStack stack, boolean simulate) {
@@ -303,14 +304,15 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
         if (su > stressGenerated) remainingTicks = 0;
         if (ticks > maxTicks - remainingTicks) return false;
         if (simulate) return true;
+        if (getTheoreticalSpeed() != 0) reversed = getTheoreticalSpeed() < 0;
 
         stressGenerated = su;
         boostEnd = level.getGameTime() + remainingTicks + ticks;
         rpmGenerated = rpm;
         playFeedAndCrySounds(p, pitch);
 
-        updateGeneratedRotation();
         syncWheelState();
+        updateGeneratedRotation();
         setChanged();
         sendData();
 
@@ -348,6 +350,7 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
     }
 
     private void syncWheelState() {
+        if (isRemoved()) return;
         if (level == null || level.isClientSide) return;
         BlockState bs = getBlockState();
         if (MorpekoWheelBlock.getStateOf(bs) == MorpekoWheelBlock.MorpekoWheelState.EMPTY) return;
@@ -366,11 +369,25 @@ public class MorpekoWheelBlockEntity extends GeneratingKineticBlockEntity {
         return MorpekoWheelBlock.getStateOf(getBlockState());
     }
 
-    public void toggleReversed() {
+    public boolean toggleReversed() {
+        if (hasNetwork() && getGeneratedSpeed() != 0) {
+            if (wouldReverse()) return false;
+        }
+
         reversed = !reversed;
         updateGeneratedRotation();
         setChanged();
         sendData();
+        return true;
+    }
+
+    private boolean wouldReverse() {
+        for (KineticBlockEntity source : getOrCreateNetwork().sources.keySet()) {
+            if (source == this) continue;
+            if (source.getGeneratedSpeed() == 0) continue;
+            if (Math.signum(source.getGeneratedSpeed()) == Math.signum(source.getTheoreticalSpeed())) return true;
+        }
+        return false;
     }
 
     public void returnToOwner() {

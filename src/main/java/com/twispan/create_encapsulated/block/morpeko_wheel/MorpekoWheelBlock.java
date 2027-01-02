@@ -5,13 +5,14 @@ import com.cobblemon.mod.common.item.interactive.CandyItem;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 import com.simibubi.create.content.kinetics.base.KineticBlock;
 import com.simibubi.create.foundation.block.IBE;
-import com.twispan.create_encapsulated.CreateEncapsulated;
 import com.twispan.create_encapsulated.block.morpeko_wheel.entity.MorpekoWheelBlockEntity;
 import com.twispan.create_encapsulated.registries.blocks.ModBlockEntities;
 import net.createmod.catnip.lang.Lang;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -27,6 +28,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -174,11 +176,31 @@ public class MorpekoWheelBlock extends KineticBlock implements IBE<MorpekoWheelB
     public InteractionResult onWrenched(BlockState state, UseOnContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
+        BlockEntity entity = level.getBlockEntity(pos);
+        if (!(entity instanceof MorpekoWheelBlockEntity wheel)) return InteractionResult.FAIL;
 
         if (!level.isClientSide) {
-            withBlockEntityDo(level, pos, MorpekoWheelBlockEntity::toggleReversed);
+            Player player = context.getPlayer();
+            if (!wheel.toggleReversed()) {
+                if (player != null) {
+                    player.displayClientMessage(Component.literal("Can't reverse the wheel's rotation, check for any sources that are conflicting with the desired rotation."), true);
+                    player.playSound(SoundEvents.NOTE_BLOCK_HARP.value(), 1.0f, 0.5f);
+                }
+                return InteractionResult.FAIL;
+            }
             IWrenchable.playRotateSound(level, pos);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override
+    public void onRemove(BlockState pState, Level pLevel, BlockPos pPos, BlockState pNewState, boolean pIsMoving) {
+        if (!pLevel.isClientSide
+                && !pState.is(pNewState.getBlock())
+                && getStateOf(pState) != MorpekoWheelState.EMPTY
+                && pLevel.getBlockEntity(pPos) instanceof MorpekoWheelBlockEntity wheel) {
+            wheel.returnToOwner();
+        }
+        super.onRemove(pState, pLevel, pPos, pNewState, pIsMoving);
     }
 }
