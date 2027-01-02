@@ -3,7 +3,7 @@
     "icon": {
       "id": "minecraft:barrier"
     },
-    "title": "Hi. Im a Grub and I eat compost.",
+    "title": "Hi. I'm a Grub and I eat compost.",
     "description": "Place a Charjabug into a Charjabug Battery",
     "frame": "task",
     "show_toast": true,

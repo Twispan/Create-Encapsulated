@@ -4,7 +4,7 @@
       "id": "create_encapsulated:morpeko_wheel"
     },
     "title": "Das Nagetier läuft",
-    "description": "Assign an eligible Pokémon to a Treadwheel",
+    "description": "Assign an eligible Pokémon to a Dynamo Wheel",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false,

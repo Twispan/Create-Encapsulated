@@ -12,13 +12,13 @@
       }
     },
     "title": "Unremarkable Rotational Force",
-    "description": "Station a non Electric Type Pokémon to a Treadwheel",
+    "description": "Station a non Electric Type Pokémon to a Dynamo Wheel",
     "frame": "task",
     "show_toast": true,
     "announce_to_chat": false,
     "hidden": false
   },
-  "parent": "create_encapsulated:custom/treadwheel_assign",
+  "parent": "create_encapsulated:custom/dwheel_assign",
   "criteria": {
     "trigger": {
       "trigger": "minecraft:inventory_changed",
